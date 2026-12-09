@@ -6258,7 +6258,7 @@ function so() {
                                         style: {
                                           "--framer-text-color": `var(--token-f29541d4-a784-41e4-8dc3-507539dde244, rgb(10, 10, 10))`,
                                         },
-                                        children: `We create carbon energy prodcut experiences where design meets purpose — blending innovation with clarity. Every interaction is crafted to feel seamless, intuitive, and meaningful.`,
+                                        children: `Our commitment starts with careful research, thoughtful sourcing, and rigorous quality checks. We continually refine our charcoal briquettes to deliver consistent heat and dependable performance, so every batch meets the standards our customers expect.`,
                                       }),
                                     }),
                                     className: `framer-13zorn`,
