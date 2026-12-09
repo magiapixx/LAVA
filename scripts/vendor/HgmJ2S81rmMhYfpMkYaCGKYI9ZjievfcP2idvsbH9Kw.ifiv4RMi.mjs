@@ -2847,11 +2847,11 @@ function Zn() {
         ...c,
         bNIxmSYTX: n ??
           c.bNIxmSYTX ?? {
-            alt: `Izakaya grill cooking over flame`,
+            alt: `Samgyeopsal pork grilling on a Korean barbecue table grill`,
             pixelHeight: 1280,
             pixelWidth: 896,
-            src: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg`,
-            srcSet: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg 896w`,
+            src: `../../assets/images/unsplash-korean-bbq-samgyeopsal.jpg`,
+            srcSet: `../../assets/images/unsplash-korean-bbq-samgyeopsal.jpg 896w`,
           },
         CXo7fyVBS: r ??
           c.CXo7fyVBS ?? {
@@ -2863,11 +2863,11 @@ function Zn() {
           },
         Hu6fn5bt1: a ??
           c.Hu6fn5bt1 ?? {
-            alt: `Onions being charred over a Japanese grill with a culinary torch`,
+            alt: `Korean barbecue meat grilling over open flames`,
             pixelHeight: 1280,
             pixelWidth: 896,
-            src: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg`,
-            srcSet: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg 896w`,
+            src: `../../assets/images/unsplash-korean-bbq-flame-grill.jpg`,
+            srcSet: `../../assets/images/unsplash-korean-bbq-flame-grill.jpg 896w`,
           },
         UhE81XPkg: o ??
           c.UhE81XPkg ?? {
@@ -6125,10 +6125,10 @@ function so() {
                                       {
                                         pixelHeight: 1280,
                                         pixelWidth: 896,
-                                        src: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg`,
-                                        srcSet: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg 896w`,
+                                        src: `../../assets/images/unsplash-korean-bbq-samgyeopsal.jpg`,
+                                        srcSet: `../../assets/images/unsplash-korean-bbq-samgyeopsal.jpg 896w`,
                                       },
-                                      `Izakaya grill cooking over flame`
+                                      `Samgyeopsal pork grilling on a Korean barbecue table grill`
                                     ),
                                     CXo7fyVBS: Ha(
                                       {
@@ -6144,10 +6144,10 @@ function so() {
                                       {
                                         pixelHeight: 1280,
                                         pixelWidth: 896,
-                                        src: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg`,
-                                        srcSet: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg 896w`,
+                                        src: `../../assets/images/unsplash-korean-bbq-flame-grill.jpg`,
+                                        srcSet: `../../assets/images/unsplash-korean-bbq-flame-grill.jpg 896w`,
                                       },
-                                      `Onions being charred over a Japanese grill with a culinary torch`
+                                      `Korean barbecue meat grilling over open flames`
                                     ),
                                     id: `YTsXv1VQs`,
                                     layoutId: `YTsXv1VQs`,
