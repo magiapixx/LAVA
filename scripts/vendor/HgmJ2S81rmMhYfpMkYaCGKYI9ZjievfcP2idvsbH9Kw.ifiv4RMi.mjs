@@ -2863,11 +2863,11 @@ function Zn() {
           },
         Hu6fn5bt1: a ??
           c.Hu6fn5bt1 ?? {
-            alt: `Chef grilling yakitori skewers`,
+            alt: `Onions being charred over a Japanese grill with a culinary torch`,
             pixelHeight: 1280,
             pixelWidth: 896,
-            src: `../../assets/images/unsplash-yakitori-grill-chef.jpg`,
-            srcSet: `../../assets/images/unsplash-yakitori-grill-chef.jpg 896w`,
+            src: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg`,
+            srcSet: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg 896w`,
           },
         UhE81XPkg: o ??
           c.UhE81XPkg ?? {
@@ -6144,10 +6144,10 @@ function so() {
                                       {
                                         pixelHeight: 1280,
                                         pixelWidth: 896,
-                                        src: `../../assets/images/unsplash-yakitori-grill-chef.jpg`,
-                                        srcSet: `../../assets/images/unsplash-yakitori-grill-chef.jpg 896w`,
+                                        src: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg`,
+                                        srcSet: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg 896w`,
                                       },
-                                      `Chef grilling yakitori skewers`
+                                      `Onions being charred over a Japanese grill with a culinary torch`
                                     ),
                                     id: `YTsXv1VQs`,
                                     layoutId: `YTsXv1VQs`,
