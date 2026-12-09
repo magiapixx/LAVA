@@ -2847,11 +2847,11 @@ function Zn() {
         ...c,
         bNIxmSYTX: n ??
           c.bNIxmSYTX ?? {
-            alt: `Samgyeopsal pork grilling on a Korean barbecue table grill`,
+            alt: `Korean BBQ meat cooking over visible charcoal briquettes`,
             pixelHeight: 1280,
             pixelWidth: 896,
-            src: `../../assets/images/unsplash-korean-bbq-samgyeopsal.jpg`,
-            srcSet: `../../assets/images/unsplash-korean-bbq-samgyeopsal.jpg 896w`,
+            src: `../../assets/images/unsplash-korean-bbq-visible-charcoal.jpg`,
+            srcSet: `../../assets/images/unsplash-korean-bbq-visible-charcoal.jpg 896w`,
           },
         CXo7fyVBS: r ??
           c.CXo7fyVBS ?? {
@@ -2863,11 +2863,11 @@ function Zn() {
           },
         Hu6fn5bt1: a ??
           c.Hu6fn5bt1 ?? {
-            alt: `Korean barbecue meat grilling over open flames`,
+            alt: `Steak searing above glowing charcoal embers`,
             pixelHeight: 1280,
             pixelWidth: 896,
-            src: `../../assets/images/unsplash-korean-bbq-flame-grill.jpg`,
-            srcSet: `../../assets/images/unsplash-korean-bbq-flame-grill.jpg 896w`,
+            src: `../../assets/images/unsplash-charcoal-grill-tongs.jpg`,
+            srcSet: `../../assets/images/unsplash-charcoal-grill-tongs.jpg 896w`,
           },
         UhE81XPkg: o ??
           c.UhE81XPkg ?? {
@@ -6125,10 +6125,10 @@ function so() {
                                       {
                                         pixelHeight: 1280,
                                         pixelWidth: 896,
-                                        src: `../../assets/images/unsplash-korean-bbq-samgyeopsal.jpg`,
-                                        srcSet: `../../assets/images/unsplash-korean-bbq-samgyeopsal.jpg 896w`,
+                                        src: `../../assets/images/unsplash-korean-bbq-visible-charcoal.jpg`,
+                                        srcSet: `../../assets/images/unsplash-korean-bbq-visible-charcoal.jpg 896w`,
                                       },
-                                      `Samgyeopsal pork grilling on a Korean barbecue table grill`
+                                      `Korean BBQ meat cooking over visible charcoal briquettes`
                                     ),
                                     CXo7fyVBS: Ha(
                                       {
@@ -6144,10 +6144,10 @@ function so() {
                                       {
                                         pixelHeight: 1280,
                                         pixelWidth: 896,
-                                        src: `../../assets/images/unsplash-korean-bbq-flame-grill.jpg`,
-                                        srcSet: `../../assets/images/unsplash-korean-bbq-flame-grill.jpg 896w`,
+                                        src: `../../assets/images/unsplash-charcoal-grill-tongs.jpg`,
+                                        srcSet: `../../assets/images/unsplash-charcoal-grill-tongs.jpg 896w`,
                                       },
-                                      `Korean barbecue meat grilling over open flames`
+                                      `Steak searing above glowing charcoal embers`
                                     ),
                                     id: `YTsXv1VQs`,
                                     layoutId: `YTsXv1VQs`,
