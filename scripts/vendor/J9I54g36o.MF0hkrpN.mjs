@@ -10,7 +10,9 @@ function o(e, t) {
       { hash: `76gz5l`, mediaQuery: `(max-width: 809.98px)` },
     ],
     description:
-      n?.trim() === `Ogatan`
+      n?.trim() === `Voltara`
+        ? `Discover LAVA Hardwood Lump Charcoal, a natural hardwood fuel for grilling, barbecue, and open-flame cooking.`
+        : n?.trim() === `Ogatan`
         ? `Discover LAVA Ogatan charcoal briquettes, made from compressed sawdust charcoal for consistent shape and steady heat. Ideal for yakitori, yakiniku, and everyday grilling.`
         : n?.trim() === `Binchotan`
           ? `Discover LAVA Binchotan charcoal: dense hardwood fuel valued for steady heat and long-lasting embers. Explore how it suits yakitori, yakiniku, and other charcoal-grilled dishes.`
@@ -19,7 +21,7 @@ function o(e, t) {
     framerSearch: { index: !0 },
     robots: `max-image-preview:large`,
     serializationId: `framer-enYfL`,
-    title: `${n === void 0 ? `{{dAZk2Jaon}}` : l(n).trim()} - LAVA Charcoal`,
+    title: `${n === void 0 ? `{{dAZk2Jaon}}` : n?.trim() === `Voltara` ? `Hardwood Lump Charcoal` : l(n).trim()} - LAVA Charcoal`,
     viewport: `width=device-width`,
   };
 }
