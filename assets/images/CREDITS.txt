@@ -19,4 +19,5 @@ https://unsplash.com/photos/burning-firewood-in-fire-pit-y1IW39AuIbc
 
 The Binchotan charcoal log image was supplied by the user as a Gemini-generated image and cropped to 896x896 for the product card and detail page. Other images are cropped and resized to 896x896 for the product cards.
 The Ogatan charcoal briquette image was supplied by the user as Gemini_Generated_Image_o7ujueo7ujueo7uj.jpeg and center-cropped from 1024x768 to 896x896 for the product card and detail page.
+The Shisha Charcoal Briquette image was supplied by the user as Gemini_Generated_Image_rtmtjirtmtjirtmt.jpeg and center-cropped from 1024x768 to 896x896 for the product card and detail page.
 Images are used under the Unsplash License: https://unsplash.com/license
