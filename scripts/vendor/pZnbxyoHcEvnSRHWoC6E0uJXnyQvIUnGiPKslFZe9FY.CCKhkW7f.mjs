@@ -535,9 +535,21 @@ function D() {
                                     b !== !1 &&
                                       /*#__PURE__*/ o(me, {
                                         links: [
-                                          { href: m, implicitPathVariables: void 0 },
-                                          { href: m, implicitPathVariables: void 0 },
-                                          { href: m, implicitPathVariables: void 0 },
+                                          {
+                                            href:
+                                              m === `https://www.framer.com/@octu/` ? `/projects` : m,
+                                            implicitPathVariables: void 0,
+                                          },
+                                          {
+                                            href:
+                                              m === `https://www.framer.com/@octu/` ? `/projects` : m,
+                                            implicitPathVariables: void 0,
+                                          },
+                                          {
+                                            href:
+                                              m === `https://www.framer.com/@octu/` ? `/projects` : m,
+                                            implicitPathVariables: void 0,
+                                          },
                                         ],
                                         children: (e) =>
                                           /*#__PURE__*/ o(h, {
@@ -581,8 +593,16 @@ function D() {
                                                   children: /*#__PURE__*/ o(ct, {
                                                     b6vIWEiPv: !0,
                                                     clOaLmj7A: `8px 16px 8px 16px`,
-                                                    dAdCu1svV: `Live Website`,
-                                                    FaQdwK_QD: !0,
+                                                    dAdCu1svV:
+                                                      m === `https://www.framer.com/@octu/` ||
+                                                      m === `/projects`
+                                                        ? `Browse products`
+                                                        : `Live Website`,
+                                                    FaQdwK_QD:
+                                                      m === `https://www.framer.com/@octu/` ||
+                                                      m === `/projects`
+                                                        ? !1
+                                                        : !0,
                                                     height: `100%`,
                                                     id: `tTdxotEmD`,
                                                     layoutId: `tTdxotEmD`,
@@ -724,7 +744,11 @@ function D() {
                                                       "--framer-text-alignment": `left`,
                                                       "--framer-text-color": `var(--token-f29541d4-a784-41e4-8dc3-507539dde244, rgb(0, 0, 0))`,
                                                     },
-                                                    children: `Industry`,
+                                                    children:
+                                                      d.trim() === `Binchotan` ||
+                                                      d.trim() === `Ogatan`
+                                                        ? `Charcoal type`
+                                                        : `Industry`,
                                                   }),
                                                 }),
                                                 className: `framer-x466eh`,
@@ -779,7 +803,10 @@ function D() {
                                                       "--framer-text-alignment": `left`,
                                                       "--framer-text-color": `var(--token-f29541d4-a784-41e4-8dc3-507539dde244, rgb(0, 0, 0))`,
                                                     },
-                                                    children: `Space of work`,
+                                                    children:
+                                                      d.trim() === `Binchotan` || d.trim() === `Ogatan`
+                                                        ? `Ideal for`
+                                                        : `Space of work`,
                                                   }),
                                                 }),
                                                 className: `framer-kc0vex`,
@@ -833,7 +860,10 @@ function D() {
                                                     "--framer-text-alignment": `left`,
                                                     "--framer-text-color": `var(--token-f29541d4-a784-41e4-8dc3-507539dde244, rgb(0, 0, 0))`,
                                                   },
-                                                  children: `Timeline`,
+                                                  children:
+                                                    d.trim() === `Binchotan` || d.trim() === `Ogatan`
+                                                      ? `Heat profile`
+                                                      : `Timeline`,
                                                 }),
                                               }),
                                               className: `framer-c3217z`,
@@ -1712,7 +1742,12 @@ function D() {
                                         scopeId: `J9I54g36o`,
                                         children: /*#__PURE__*/ o(nt, {
                                           bvYUJxwf_: `flex-start`,
-                                          dg_MYFFcN: `Challanges`,
+                                          dg_MYFFcN:
+                                            d.trim() === `Binchotan`
+                                              ? `Why Binchotan`
+                                              : d.trim() === `Ogatan`
+                                                ? `Why Ogatan`
+                                                : `Challanges`,
                                           height: `100%`,
                                           id: `zJYrTvpei`,
                                           layoutId: `zJYrTvpei`,
@@ -2480,7 +2515,10 @@ function D() {
                                         scopeId: `J9I54g36o`,
                                         children: /*#__PURE__*/ o(nt, {
                                           bvYUJxwf_: `flex-start`,
-                                          dg_MYFFcN: `Final thoughts`,
+                                          dg_MYFFcN:
+                                            d.trim() === `Binchotan` || d.trim() === `Ogatan`
+                                              ? `In the kitchen`
+                                              : `Final thoughts`,
                                           height: `100%`,
                                           id: `GLs1dV9n_`,
                                           layoutId: `GLs1dV9n_`,
@@ -2925,7 +2963,7 @@ function D() {
                                 className: `framer-1av6u23`,
                                 children: /*#__PURE__*/ o(ke, {
                                   children: /*#__PURE__*/ o(Nt, {
-                                    query: Mt(d),
+                                    query: Mt(d.trim()),
                                     children: (e, t, n) => {
                                       let r = e?.length ?? 0;
                                       return /*#__PURE__*/ o(te, {

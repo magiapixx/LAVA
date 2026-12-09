@@ -14,7 +14,7 @@ function c(e, t) {
     elements: {},
     robots: `max-image-preview:large`,
     serializationId: `framer-1Pmml`,
-    title: `${n === void 0 ? `{{C5lUBSyIo}}` : d(n)} - LAVA — Portfolio & Agency Template`,
+    title: `${n === void 0 ? `{{C5lUBSyIo}}` : d(n)} - LAVA Charcoal`,
     viewport: `width=device-width`,
   };
 }

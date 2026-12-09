@@ -9,12 +9,17 @@ function o(e, t) {
       { hash: `g8nwab`, mediaQuery: `(min-width: 810px) and (max-width: 1199.98px)` },
       { hash: `76gz5l`, mediaQuery: `(max-width: 809.98px)` },
     ],
-    description: `Project Details is a dedicated space to showcase the story behind our work. With a clean and immersive layout, it highlights the challenges, solutions, and results of each project.`,
+    description:
+      n?.trim() === `Ogatan`
+        ? `Discover LAVA Ogatan charcoal briquettes, made from compressed sawdust charcoal for consistent shape and steady heat. Ideal for yakitori, yakiniku, and everyday grilling.`
+        : n?.trim() === `Binchotan`
+          ? `Discover LAVA Binchotan charcoal: dense hardwood fuel valued for steady heat and long-lasting embers. Explore how it suits yakitori, yakiniku, and other charcoal-grilled dishes.`
+          : `Project Details is a dedicated space to showcase the story behind our work. With a clean and immersive layout, it highlights the challenges, solutions, and results of each project.`,
     elements: { rd5j5emmy: `works` },
     framerSearch: { index: !0 },
     robots: `max-image-preview:large`,
     serializationId: `framer-enYfL`,
-    title: `${n === void 0 ? `{{dAZk2Jaon}}` : l(n)} - LAVA — Premium Design Agency Template`,
+    title: `${n === void 0 ? `{{dAZk2Jaon}}` : l(n).trim()} - LAVA Charcoal`,
     viewport: `width=device-width`,
   };
 }

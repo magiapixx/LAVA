@@ -42,7 +42,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const serveFile = (pathToFile, onMissing) => {
+  const serveFile = (pathToFile, onMissing, statusCode = 200) => {
     fs.readFile(pathToFile, (err, data) => {
       if (err) {
         if (onMissing) return onMissing();
@@ -52,7 +52,7 @@ const server = http.createServer((req, res) => {
       }
       const ext  = path.extname(pathToFile).toLowerCase();
       const mime = MIME[ext] || 'application/octet-stream';
-      res.writeHead(200, {
+      res.writeHead(statusCode, {
         'Content-Type': mime,
         'Access-Control-Allow-Origin': '*',
         'Cache-Control': 'public, max-age=3600',
@@ -63,11 +63,16 @@ const server = http.createServer((req, res) => {
 
   if (url !== '/index.html' && !path.extname(url)) {
     const slug = url.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_');
-    const serveIndex = () => serveFile(path.join(ROOT, 'index.html'));
+    const notFoundPath = path.join(ROOT, 'subpages', '404.html');
+    const serveNotFound = () => serveFile(notFoundPath, null, 404);
     if (slug) {
-      return serveFile(path.join(ROOT, 'subpages', slug + '.html'), serveIndex);
+      return serveFile(
+        path.join(ROOT, 'subpages', slug + '.html'),
+        serveNotFound,
+        slug === '404' ? 404 : 200
+      );
     }
-    return serveIndex();
+    return serveNotFound();
   }
 
   serveFile(filePath);
