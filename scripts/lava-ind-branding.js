@@ -1,4 +1,13 @@
 (function () {
+  function hideProductCardPopup() {
+    if (document.getElementById("lava-product-card-popup-style")) return;
+
+    const style = document.createElement("style");
+    style.id = "lava-product-card-popup-style";
+    style.textContent = ".framer-EwcDY .framer-12i5nxz { display: none !important; }";
+    document.head.appendChild(style);
+  }
+
   function updateFaqHeading() {
     const faq = document.querySelector('#main section[data-framer-name="FAQ"]');
     if (!faq) return;
@@ -81,6 +90,7 @@
   }
 
   function updatePage() {
+    hideProductCardPopup();
     updateFaqHeading();
     updateFooter();
   }
