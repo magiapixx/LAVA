@@ -840,6 +840,36 @@ html.lenis { height: auto; }
   #main [data-framer-name="Marketing"] {
     display: none !important;
   }
+
+  @media (min-width: 1200px) {
+    #introduction [data-framer-name="Line 1"] {
+      transform: translateY(145px);
+    }
+
+    #introduction [data-framer-name="Line2"] {
+      transform: translateY(20px);
+    }
+
+    #introduction [data-framer-name="Line 3"],
+    #introduction [data-framer-name="Right"] {
+      transform: translateY(36px);
+    }
+  }
+
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    #introduction [data-framer-name="Line 1"] {
+      transform: translateY(100px);
+    }
+
+    #introduction [data-framer-name="Line2"] {
+      transform: translateY(15px);
+    }
+
+    #introduction [data-framer-name="Line 3"],
+    #introduction [data-framer-name="Right"] {
+      transform: translateY(30px);
+    }
+  }
 </style>
     <!-- End of headEnd -->
 	
