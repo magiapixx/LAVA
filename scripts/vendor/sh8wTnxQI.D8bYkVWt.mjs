@@ -1,0 +1,640 @@
+import { t as e } from "./rolldown-runtime.Bi-D_2cA.mjs";
+import {
+  D as t,
+  E as n,
+  L as r,
+  N as i,
+  P as a,
+  l as o,
+  o as s,
+  p as c,
+  s as l,
+  x as u,
+} from "./react.BKFLdfXh.mjs";
+import { S as d, a as f, r as p, t as m } from "./motion.DKKTQDVQ.mjs";
+import {
+  C as h,
+  Ct as g,
+  E as _,
+  L as v,
+  O as y,
+  St as b,
+  T as x,
+  W as S,
+  a as C,
+  ht as w,
+  k as T,
+  st as E,
+} from "./framer.VMGgtUFg.mjs";
+import { B as D, L as O, R as k, z as A } from "./toplevel-deps.3PgXd2QL.mjs";
+function j(e, ...t) {
+  let n = {};
+  return (t?.forEach((t) => t && Object.assign(n, e[t])), n);
+}
+var M, N, P, F, I, L, R, z, B, V, H, U, W;
+function G() {
+  return (G = e(() => {
+    (l(),
+      S(),
+      m(),
+      t(),
+      D(),
+      (M = [`ny16f_1Qt`, `dRf5fsK5Q`]),
+      (N = `framer-pyQ6s`),
+      (P = { dRf5fsK5Q: `framer-v-cvhq57`, ny16f_1Qt: `framer-v-cbep67` }),
+      (F = { bounce: 0.2, delay: 0, duration: 0.4, type: `spring` }),
+      (I = ({ value: e, children: t }) => {
+        let n = i(f),
+          r = e ?? n.transition,
+          o = a(() => ({ ...n, transition: r }), [JSON.stringify(r)]);
+        return /*#__PURE__*/ s(f.Provider, { value: o, children: t });
+      }),
+      (L = d.create(r)),
+      (R = {
+        "Space Around": `space-around`,
+        "Space Between": `space-between`,
+        "Space Evenly": `space-evenly`,
+        Center: `center`,
+        End: `flex-end`,
+        Start: `flex-start`,
+      }),
+      (z = { Dark: `ny16f_1Qt`, Light: `dRf5fsK5Q` }),
+      (B = ({
+        distribute: e,
+        height: t,
+        id: n,
+        number: r,
+        numbersVisibility: i,
+        title: a,
+        width: o,
+        ...s
+      }) => ({
+        ...s,
+        bvYUJxwf_: R[e] ?? e ?? s.bvYUJxwf_ ?? `center`,
+        dg_MYFFcN: a ?? s.dg_MYFFcN ?? `Why Chose Us`,
+        sfwFpE6pf: i ?? s.sfwFpE6pf ?? !0,
+        uScxfp93T: r ?? s.uScxfp93T ?? `(01)`,
+        variant: z[s.variant] ?? s.variant ?? `ny16f_1Qt`,
+      })),
+      (V = (e, t) => (e.layoutDependency ? t.join(`-`) + e.layoutDependency : t.join(`-`))),
+      (H = /*#__PURE__*/ c(function (e, t) {
+        let i = u(null),
+          a = t ?? i,
+          c = n(),
+          { activeLocale: l, setLocale: f } = w();
+        E();
+        let {
+            style: m,
+            className: g,
+            layoutId: _,
+            variant: v,
+            uScxfp93T: x,
+            dg_MYFFcN: S,
+            bvYUJxwf_: C,
+            sfwFpE6pf: T,
+            ...D
+          } = B(e),
+          {
+            baseVariant: k,
+            classNames: A,
+            clearLoadingGesture: R,
+            gestureHandlers: z,
+            gestureVariant: H,
+            isLoading: U,
+            setGestureState: W,
+            setVariant: G,
+            variants: K,
+          } = b({
+            cycleOrder: M,
+            defaultVariant: `ny16f_1Qt`,
+            ref: a,
+            variant: v,
+            variantClassNames: P,
+          }),
+          q = V(e, K),
+          J = y(N, O);
+        return /*#__PURE__*/ s(p, {
+          id: _ ?? c,
+          children: /*#__PURE__*/ s(L, {
+            animate: K,
+            initial: !1,
+            children: /*#__PURE__*/ s(I, {
+              value: F,
+              children: /*#__PURE__*/ s(d.div, {
+                ...D,
+                ...z,
+                className: y(J, `framer-cbep67`, g, A),
+                "data-framer-name": `Dark`,
+                layoutDependency: q,
+                layoutId: `ny16f_1Qt`,
+                ref: a,
+                style: { "--12yaqsb": C, ...m },
+                ...j({ dRf5fsK5Q: { "data-framer-name": `Light` } }, k, H),
+                children: /*#__PURE__*/ o(d.div, {
+                  className: `framer-bxrr88`,
+                  layoutDependency: q,
+                  layoutId: `eUCjFBMtu`,
+                  children: [
+                    T &&
+                      /*#__PURE__*/ s(h, {
+                        __fromCanvasComponent: !0,
+                        children: /*#__PURE__*/ s(r, {
+                          children: /*#__PURE__*/ s(d.p, {
+                            className: `framer-styles-preset-kz4is`,
+                            "data-styles-preset": `YrK0iTyFl`,
+                            style: {
+                              "--framer-text-color": `var(--extracted-r6o4lv, var(--token-f29541d4-a784-41e4-8dc3-507539dde244, rgb(21, 17, 23)))`,
+                            },
+                            children: `(01)`,
+                          }),
+                        }),
+                        className: `framer-d19cxl`,
+                        "data-framer-name": `Number`,
+                        fonts: [`Inter`],
+                        layoutDependency: q,
+                        layoutId: `qWE8tmRgW`,
+                        style: {
+                          "--extracted-r6o4lv": `var(--token-f29541d4-a784-41e4-8dc3-507539dde244, rgb(21, 17, 23))`,
+                          "--framer-paragraph-spacing": `0px`,
+                        },
+                        text: x,
+                        variants: {
+                          dRf5fsK5Q: {
+                            "--extracted-r6o4lv": `var(--token-61554433-7bdb-4b29-9de8-221add126b06, rgb(255, 255, 255))`,
+                          },
+                        },
+                        verticalAlignment: `center`,
+                        withExternalLayout: !0,
+                        ...j(
+                          {
+                            dRf5fsK5Q: {
+                              children: /*#__PURE__*/ s(r, {
+                                children: /*#__PURE__*/ s(d.p, {
+                                  className: `framer-styles-preset-kz4is`,
+                                  "data-styles-preset": `YrK0iTyFl`,
+                                  style: {
+                                    "--framer-text-color": `var(--extracted-r6o4lv, var(--token-61554433-7bdb-4b29-9de8-221add126b06, rgb(255, 255, 255)))`,
+                                  },
+                                  children: `(01)`,
+                                }),
+                              }),
+                            },
+                          },
+                          k,
+                          H
+                        ),
+                      }),
+                    /*#__PURE__*/ s(h, {
+                      __fromCanvasComponent: !0,
+                      children: /*#__PURE__*/ s(r, {
+                        children: /*#__PURE__*/ s(d.p, {
+                          className: `framer-styles-preset-kz4is`,
+                          "data-styles-preset": `YrK0iTyFl`,
+                          style: {
+                            "--framer-text-color": `var(--extracted-r6o4lv, var(--token-f29541d4-a784-41e4-8dc3-507539dde244, rgb(21, 17, 23)))`,
+                          },
+                          children: `Why Chose Us`,
+                        }),
+                      }),
+                      className: `framer-7fpjss`,
+                      "data-framer-name": `Title`,
+                      fonts: [`Inter`],
+                      layoutDependency: q,
+                      layoutId: `Urld2SqNO`,
+                      style: {
+                        "--extracted-r6o4lv": `var(--token-f29541d4-a784-41e4-8dc3-507539dde244, rgb(21, 17, 23))`,
+                        "--framer-paragraph-spacing": `0px`,
+                      },
+                      text: S,
+                      variants: {
+                        dRf5fsK5Q: {
+                          "--extracted-r6o4lv": `var(--token-61554433-7bdb-4b29-9de8-221add126b06, rgb(255, 255, 255))`,
+                        },
+                      },
+                      verticalAlignment: `center`,
+                      withExternalLayout: !0,
+                      ...j(
+                        {
+                          dRf5fsK5Q: {
+                            children: /*#__PURE__*/ s(r, {
+                              children: /*#__PURE__*/ s(d.p, {
+                                className: `framer-styles-preset-kz4is`,
+                                "data-styles-preset": `YrK0iTyFl`,
+                                style: {
+                                  "--framer-text-color": `var(--extracted-r6o4lv, var(--token-61554433-7bdb-4b29-9de8-221add126b06, rgb(255, 255, 255)))`,
+                                },
+                                children: `Why Chose Us`,
+                              }),
+                            }),
+                          },
+                        },
+                        k,
+                        H
+                      ),
+                    }),
+                  ],
+                }),
+              }),
+            }),
+          }),
+        });
+      })),
+      (U = [
+        `@supports (aspect-ratio: 1) { body { --framer-aspect-ratio-supported: auto; } }`,
+        `.framer-pyQ6s.framer-4wbaef, .framer-pyQ6s .framer-4wbaef { display: block; }`,
+        `.framer-pyQ6s.framer-cbep67 { align-content: center; align-items: center; cursor: default; display: flex; flex-direction: row; flex-wrap: nowrap; gap: 0px; height: min-content; justify-content: var(--12yaqsb); overflow: visible; padding: 0px; position: relative; width: min-content; }`,
+        `.framer-pyQ6s .framer-bxrr88 { align-content: center; align-items: center; display: flex; flex: none; flex-direction: row; flex-wrap: nowrap; gap: 4px; height: min-content; justify-content: center; overflow: visible; padding: 0px; position: relative; width: min-content; }`,
+        `.framer-pyQ6s .framer-d19cxl, .framer-pyQ6s .framer-7fpjss { flex: none; height: auto; position: relative; white-space: pre; width: auto; }`,
+        `.framer-pyQ6s.framer-v-cvhq57 .framer-d19cxl { order: 0; }`,
+        `.framer-pyQ6s.framer-v-cvhq57 .framer-7fpjss { order: 1; }`,
+        ...k,
+      ]),
+      (W = g(H, U, `framer-pyQ6s`)),
+      (W.displayName = `Subtitle`),
+      (W.defaultProps = { height: 22, width: 130 }),
+      _(W, {
+        variant: {
+          options: [`ny16f_1Qt`, `dRf5fsK5Q`],
+          optionTitles: [`Dark`, `Light`],
+          title: `Variant`,
+          type: C.Enum,
+        },
+        uScxfp93T: { defaultValue: `(01)`, displayTextArea: !1, title: `Number`, type: C.String },
+        dg_MYFFcN: {
+          defaultValue: `Why Chose Us`,
+          displayTextArea: !1,
+          title: `Title`,
+          type: C.String,
+        },
+        bvYUJxwf_: {
+          defaultValue: `center`,
+          options: [
+            `flex-start`,
+            `center`,
+            `flex-end`,
+            `space-between`,
+            `space-around`,
+            `space-evenly`,
+          ],
+          optionTitles: [`Start`, `Center`, `End`, `Space Between`, `Space Around`, `Space Evenly`],
+          title: `Distribute`,
+          type: C.Enum,
+        },
+        sfwFpE6pf: { defaultValue: !0, title: `Numbers Visibility`, type: C.Boolean },
+      }),
+      x(
+        W,
+        [
+          {
+            explicitInter: !0,
+            fonts: [
+              {
+                cssFamilyName: `Inter`,
+                source: `framer`,
+                style: `normal`,
+                uiFamilyName: `Inter`,
+                unicodeRange: `U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F`,
+                url: `../../assets/fonts/5vvr9Vy74if2I6bQbJvbw7SY1pQ.woff2`,
+                weight: `400`,
+              },
+              {
+                cssFamilyName: `Inter`,
+                source: `framer`,
+                style: `normal`,
+                uiFamilyName: `Inter`,
+                unicodeRange: `U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116`,
+                url: `../../assets/fonts/EOr0mi4hNtlgWNn9if640EZzXCo.woff2`,
+                weight: `400`,
+              },
+              {
+                cssFamilyName: `Inter`,
+                source: `framer`,
+                style: `normal`,
+                uiFamilyName: `Inter`,
+                unicodeRange: `U+1F00-1FFF`,
+                url: `../../assets/fonts/Y9k9QrlZAqio88Klkmbd8VoMQc.woff2`,
+                weight: `400`,
+              },
+              {
+                cssFamilyName: `Inter`,
+                source: `framer`,
+                style: `normal`,
+                uiFamilyName: `Inter`,
+                unicodeRange: `U+0370-03FF`,
+                url: `../../assets/fonts/OYrD2tBIBPvoJXiIHnLoOXnY9M.woff2`,
+                weight: `400`,
+              },
+              {
+                cssFamilyName: `Inter`,
+                source: `framer`,
+                style: `normal`,
+                uiFamilyName: `Inter`,
+                unicodeRange: `U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF`,
+                url: `../../assets/fonts/JeYwfuaPfZHQhEG8U5gtPDZ7WQ.woff2`,
+                weight: `400`,
+              },
+              {
+                cssFamilyName: `Inter`,
+                source: `framer`,
+                style: `normal`,
+                uiFamilyName: `Inter`,
+                unicodeRange: `U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD`,
+                url: `../../assets/fonts/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2`,
+                weight: `400`,
+              },
+              {
+                cssFamilyName: `Inter`,
+                source: `framer`,
+                style: `normal`,
+                uiFamilyName: `Inter`,
+                unicodeRange: `U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB`,
+                url: `../../assets/fonts/b6Y37FthZeALduNqHicBT6FutY.woff2`,
+                weight: `400`,
+              },
+            ],
+          },
+          ...v(A),
+        ],
+        { supportsExplicitInterCodegen: !0 }
+      ));
+  }))();
+}
+var K, q, J;
+function Y() {
+  return (Y = e(() => {
+    (S(),
+      T.loadFonts([
+        `FR;InterDisplay-Medium`,
+        `Inter-Black`,
+        `Inter-BlackItalic`,
+        `Inter-BoldItalic`,
+      ]),
+      (K = [
+        {
+          explicitInter: !0,
+          fonts: [
+            {
+              cssFamilyName: `Inter Display`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter Display`,
+              unicodeRange: `U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F`,
+              url: `../../assets/fonts/ePuN3mCjzajIHnyCdvKBFiZkyY0.woff2`,
+              weight: `500`,
+            },
+            {
+              cssFamilyName: `Inter Display`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter Display`,
+              unicodeRange: `U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116`,
+              url: `../../assets/fonts/V3j1L0o5vPFKe26Sw4HcpXCfHo.woff2`,
+              weight: `500`,
+            },
+            {
+              cssFamilyName: `Inter Display`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter Display`,
+              unicodeRange: `U+1F00-1FFF`,
+              url: `../../assets/fonts/F3kdpd2N0cToWV5huaZjjgM.woff2`,
+              weight: `500`,
+            },
+            {
+              cssFamilyName: `Inter Display`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter Display`,
+              unicodeRange: `U+0370-03FF`,
+              url: `../../assets/fonts/0iDmxkizU9goZoclqIqsV5rvETU.woff2`,
+              weight: `500`,
+            },
+            {
+              cssFamilyName: `Inter Display`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter Display`,
+              unicodeRange: `U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF`,
+              url: `../../assets/fonts/r0mv3NegmA0akcQsNFotG32Las.woff2`,
+              weight: `500`,
+            },
+            {
+              cssFamilyName: `Inter Display`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter Display`,
+              unicodeRange: `U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD`,
+              url: `../../assets/fonts/iwWTDc49ENF2tCHbqlNARXw6Ug.woff2`,
+              weight: `500`,
+            },
+            {
+              cssFamilyName: `Inter Display`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter Display`,
+              unicodeRange: `U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB`,
+              url: `../../assets/fonts/Ii21jnSJkulBKsHHXKlapi7fv9w.woff2`,
+              weight: `500`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F`,
+              url: `../../assets/fonts/mkY5Sgyq51ik0AMrSBwhm9DJg.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116`,
+              url: `../../assets/fonts/X5hj6qzcHUYv7h1390c8Rhm6550.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+1F00-1FFF`,
+              url: `../../assets/fonts/gQhNpS3tN86g8RcVKYUUaKt2oMQ.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0370-03FF`,
+              url: `../../assets/fonts/cugnVhSraaRyANCaUtI5FV17wk.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF`,
+              url: `../../assets/fonts/5HcVoGak8k5agFJSaKa4floXVu0.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD`,
+              url: `../../assets/fonts/rZ5DdENNqIdFTIyQQiP5isO7M.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `normal`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB`,
+              url: `../../assets/fonts/P2Bw01CtL0b9wqygO0sSVogWbo.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F`,
+              url: `../../assets/fonts/05KsVHGDmqXSBXM4yRZ65P8i0s.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116`,
+              url: `../../assets/fonts/ky8ovPukK4dJ1Pxq74qGhOqCYI.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+1F00-1FFF`,
+              url: `../../assets/fonts/vvNSqIj42qeQ2bvCRBIWKHscrc.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0370-03FF`,
+              url: `../../assets/fonts/3ZmXbBKToJifDV9gwcifVd1tEY.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF`,
+              url: `../../assets/fonts/FNfhX3dt4ChuLJq2PwdlxHO7PU.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD`,
+              url: `../../assets/fonts/gcnfba68tfm7qAyrWRCf9r34jg.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB`,
+              url: `../../assets/fonts/efTfQcBJ53kM2pB1hezSZ3RDUFs.woff2`,
+              weight: `900`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F`,
+              url: `../../assets/fonts/H89BbHkbHDzlxZzxi8uPzTsp90.woff2`,
+              weight: `700`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116`,
+              url: `../../assets/fonts/u6gJwDuwB143kpNK1T1MDKDWkMc.woff2`,
+              weight: `700`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+1F00-1FFF`,
+              url: `../../assets/fonts/43sJ6MfOPh1LCJt46OvyDuSbA6o.woff2`,
+              weight: `700`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0370-03FF`,
+              url: `../../assets/fonts/wccHG0r4gBDAIRhfHiOlq6oEkqw.woff2`,
+              weight: `700`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF`,
+              url: `../../assets/fonts/WZ367JPwf9bRW6LdTHN8rXgSjw.woff2`,
+              weight: `700`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD`,
+              url: `../../assets/fonts/ia3uin3hQWqDrVloC1zEtYHWw.woff2`,
+              weight: `700`,
+            },
+            {
+              cssFamilyName: `Inter`,
+              source: `framer`,
+              style: `italic`,
+              uiFamilyName: `Inter`,
+              unicodeRange: `U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB`,
+              url: `../../assets/fonts/2A4Xx7CngadFGlVV4xrO06OBHY.woff2`,
+              weight: `700`,
+            },
+          ],
+        },
+      ]),
+      (q = [
+        `.framer-7wIBo .framer-styles-preset-9verwv:not(.rich-text-wrapper), .framer-7wIBo .framer-styles-preset-9verwv.rich-text-wrapper h4 { --framer-font-family: "Inter Display", "Inter Display Placeholder", sans-serif; --framer-font-family-bold: "Inter", sans-serif; --framer-font-family-bold-italic: "Inter", sans-serif; --framer-font-family-italic: "Inter", "Inter Placeholder", sans-serif; --framer-font-open-type-features: 'ss01' on, 'ss02' on, 'ss03' on, 'ss04' on, 'ss07' on, 'salt' on; --framer-font-size: 28px; --framer-font-style: normal; --framer-font-style-bold: normal; --framer-font-style-bold-italic: italic; --framer-font-style-italic: italic; --framer-font-variation-axes: normal; --framer-font-weight: 500; --framer-font-weight-bold: 900; --framer-font-weight-bold-italic: 900; --framer-font-weight-italic: 700; --framer-letter-spacing: -0.9px; --framer-line-height: 40px; --framer-paragraph-spacing: 10px; --framer-text-alignment: left; --framer-text-background-padding: 0px; --framer-text-color: var(--token-f29541d4-a784-41e4-8dc3-507539dde244, #0a0a0a); --framer-text-decoration: none; --framer-text-stroke-color: initial; --framer-text-stroke-width: initial; --framer-text-transform: none; }`,
+        `@media (max-width: 1199px) and (min-width: 810px) { .framer-7wIBo .framer-styles-preset-9verwv:not(.rich-text-wrapper), .framer-7wIBo .framer-styles-preset-9verwv.rich-text-wrapper h4 { --framer-font-family: "Inter Display", "Inter Display Placeholder", sans-serif; --framer-font-family-bold: "Inter", sans-serif; --framer-font-family-bold-italic: "Inter", sans-serif; --framer-font-family-italic: "Inter", "Inter Placeholder", sans-serif; --framer-font-open-type-features: 'ss01' on, 'ss02' on, 'ss03' on, 'ss04' on, 'ss07' on, 'salt' on; --framer-font-size: 24px; --framer-font-style: normal; --framer-font-style-bold: normal; --framer-font-style-bold-italic: italic; --framer-font-style-italic: italic; --framer-font-variation-axes: normal; --framer-font-weight: 500; --framer-font-weight-bold: 900; --framer-font-weight-bold-italic: 900; --framer-font-weight-italic: 700; --framer-letter-spacing: -1px; --framer-line-height: 40px; --framer-paragraph-spacing: 10px; --framer-text-alignment: left; --framer-text-background-padding: 0px; --framer-text-color: var(--token-f29541d4-a784-41e4-8dc3-507539dde244, #0a0a0a); --framer-text-decoration: none; --framer-text-stroke-color: initial; --framer-text-stroke-width: initial; --framer-text-transform: none; } }`,
+        `@media (max-width: 809px) and (min-width: 0px) { .framer-7wIBo .framer-styles-preset-9verwv:not(.rich-text-wrapper), .framer-7wIBo .framer-styles-preset-9verwv.rich-text-wrapper h4 { --framer-font-family: "Inter Display", "Inter Display Placeholder", sans-serif; --framer-font-family-bold: "Inter", sans-serif; --framer-font-family-bold-italic: "Inter", sans-serif; --framer-font-family-italic: "Inter", "Inter Placeholder", sans-serif; --framer-font-open-type-features: 'ss01' on, 'ss02' on, 'ss03' on, 'ss04' on, 'ss07' on, 'salt' on; --framer-font-size: 20px; --framer-font-style: normal; --framer-font-style-bold: normal; --framer-font-style-bold-italic: italic; --framer-font-style-italic: italic; --framer-font-variation-axes: normal; --framer-font-weight: 500; --framer-font-weight-bold: 900; --framer-font-weight-bold-italic: 900; --framer-font-weight-italic: 700; --framer-letter-spacing: -0.5px; --framer-line-height: 32px; --framer-paragraph-spacing: 10px; --framer-text-alignment: left; --framer-text-background-padding: 0px; --framer-text-color: var(--token-f29541d4-a784-41e4-8dc3-507539dde244, #0a0a0a); --framer-text-decoration: none; --framer-text-stroke-color: initial; --framer-text-stroke-width: initial; --framer-text-transform: none; } }`,
+      ]),
+      (J = `framer-7wIBo`));
+  }))();
+}
+export { W as a, Y as i, q as n, G as o, K as r, J as t };
+//# sourceMappingURL=sh8wTnxQI.D8bYkVWt.mjs.map
