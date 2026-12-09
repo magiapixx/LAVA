@@ -2847,44 +2847,44 @@ function Zn() {
         ...c,
         bNIxmSYTX: n ??
           c.bNIxmSYTX ?? {
-            alt: ``,
+            alt: `Izakaya grill cooking over flame`,
             pixelHeight: 1280,
             pixelWidth: 896,
-            src: `https://framerusercontent.com/images/kDDFdQi11eufzZl2QNW6DZQPHc.png?width=896&height=1280`,
-            srcSet: `https://framerusercontent.com/images/kDDFdQi11eufzZl2QNW6DZQPHc.png?scale-down-to=1024&width=896&height=1280 716w,https://framerusercontent.com/images/kDDFdQi11eufzZl2QNW6DZQPHc.png?width=896&height=1280 896w`,
+            src: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg`,
+            srcSet: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg 896w`,
           },
         CXo7fyVBS: r ??
           c.CXo7fyVBS ?? {
-            alt: ``,
-            pixelHeight: 1408,
-            pixelWidth: 768,
-            src: `https://framerusercontent.com/images/opHG6G3XXBPn4u7fJmN9pqpI.png?width=768&height=1408`,
-            srcSet: `https://framerusercontent.com/images/opHG6G3XXBPn4u7fJmN9pqpI.png?scale-down-to=1024&width=768&height=1408 558w,https://framerusercontent.com/images/opHG6G3XXBPn4u7fJmN9pqpI.png?width=768&height=1408 768w`,
+            alt: `Yakitori cook behind the restaurant counter`,
+            pixelHeight: 1280,
+            pixelWidth: 896,
+            src: `../../assets/images/unsplash-yakitori-restaurant-counter.jpg`,
+            srcSet: `../../assets/images/unsplash-yakitori-restaurant-counter.jpg 896w`,
           },
         Hu6fn5bt1: a ??
           c.Hu6fn5bt1 ?? {
-            alt: ``,
+            alt: `Chef grilling yakitori skewers`,
             pixelHeight: 1280,
             pixelWidth: 896,
-            src: `https://framerusercontent.com/images/8Hyh6pB3pbhNuDNsxVZH0w3kvKo.png?width=896&height=1280`,
-            srcSet: `https://framerusercontent.com/images/8Hyh6pB3pbhNuDNsxVZH0w3kvKo.png?scale-down-to=1024&width=896&height=1280 716w,https://framerusercontent.com/images/8Hyh6pB3pbhNuDNsxVZH0w3kvKo.png?width=896&height=1280 896w`,
+            src: `../../assets/images/unsplash-yakitori-grill-chef.jpg`,
+            srcSet: `../../assets/images/unsplash-yakitori-grill-chef.jpg 896w`,
           },
         UhE81XPkg: o ??
           c.UhE81XPkg ?? {
-            alt: ``,
+            alt: `Chefs preparing food behind a Japanese restaurant curtain`,
             pixelHeight: 1280,
             pixelWidth: 896,
-            src: `https://framerusercontent.com/images/My7SNbGqP7RXWC7NQ2gn0m4yxl8.png?width=896&height=1280`,
-            srcSet: `https://framerusercontent.com/images/My7SNbGqP7RXWC7NQ2gn0m4yxl8.png?scale-down-to=1024&width=896&height=1280 716w,https://framerusercontent.com/images/My7SNbGqP7RXWC7NQ2gn0m4yxl8.png?width=896&height=1280 896w`,
+            src: `../../assets/images/unsplash-japanese-restaurant-kitchen.jpg`,
+            srcSet: `../../assets/images/unsplash-japanese-restaurant-kitchen.jpg 896w`,
           },
         variant: Kn[c.variant] ?? c.variant ?? `rwVy46cSw`,
         YzLWPJL0x: i ??
           c.YzLWPJL0x ?? {
-            alt: ``,
+            alt: `Yakitori skewers grilling in a smoky restaurant`,
             pixelHeight: 1280,
             pixelWidth: 896,
-            src: `https://framerusercontent.com/images/uEuzLmHidyU1NDRflf2P1Y4ylsY.png?width=896&height=1280`,
-            srcSet: `https://framerusercontent.com/images/uEuzLmHidyU1NDRflf2P1Y4ylsY.png?scale-down-to=1024&width=896&height=1280 716w,https://framerusercontent.com/images/uEuzLmHidyU1NDRflf2P1Y4ylsY.png?width=896&height=1280 896w`,
+            src: `../../assets/images/unsplash-yakitori-smoky-grill.jpg`,
+            srcSet: `../../assets/images/unsplash-yakitori-smoky-grill.jpg 896w`,
           },
       })),
       (Yn = (e, t) => (e.layoutDependency ? t.join(`-`) + e.layoutDependency : t.join(`-`))),
@@ -6123,30 +6123,31 @@ function so() {
                                   children: /*#__PURE__*/ f(Xn, {
                                     bNIxmSYTX: Ha(
                                       {
-                                        pixelHeight: 512,
-                                        pixelWidth: 512,
-                                        src: `https://framerusercontent.com/images/UIbYRHeARgKQyncQDbBTfLEF0k.png?width=512&height=512`,
+                                        pixelHeight: 1280,
+                                        pixelWidth: 896,
+                                        src: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg`,
+                                        srcSet: `../../assets/images/unsplash-izakaya-charcoal-grill.jpg 896w`,
                                       },
-                                      ``
+                                      `Izakaya grill cooking over flame`
                                     ),
                                     CXo7fyVBS: Ha(
                                       {
                                         pixelHeight: 1280,
                                         pixelWidth: 896,
-                                        src: `../../assets/images/fd3PfavaULEOqoI2kVj4XmiR5g-4df816.png`,
-                                        srcSet: `../../assets/images/fd3PfavaULEOqoI2kVj4XmiR5g.png 716w,../../assets/images/fd3PfavaULEOqoI2kVj4XmiR5g-4df816.png 896w`,
+                                        src: `../../assets/images/unsplash-yakitori-restaurant-counter.jpg`,
+                                        srcSet: `../../assets/images/unsplash-yakitori-restaurant-counter.jpg 896w`,
                                       },
-                                      ``
+                                      `Yakitori cook behind the restaurant counter`
                                     ),
                                     height: `100%`,
                                     Hu6fn5bt1: Ha(
                                       {
                                         pixelHeight: 1280,
                                         pixelWidth: 896,
-                                        src: `https://framerusercontent.com/images/8Hyh6pB3pbhNuDNsxVZH0w3kvKo.png?width=896&height=1280`,
-                                        srcSet: `https://framerusercontent.com/images/8Hyh6pB3pbhNuDNsxVZH0w3kvKo.png?scale-down-to=1024&width=896&height=1280 716w,https://framerusercontent.com/images/8Hyh6pB3pbhNuDNsxVZH0w3kvKo.png?width=896&height=1280 896w`,
+                                        src: `../../assets/images/unsplash-yakitori-grill-chef.jpg`,
+                                        srcSet: `../../assets/images/unsplash-yakitori-grill-chef.jpg 896w`,
                                       },
-                                      `Woman`
+                                      `Chef grilling yakitori skewers`
                                     ),
                                     id: `YTsXv1VQs`,
                                     layoutId: `YTsXv1VQs`,
@@ -6155,10 +6156,10 @@ function so() {
                                       {
                                         pixelHeight: 1280,
                                         pixelWidth: 896,
-                                        src: `https://framerusercontent.com/images/My7SNbGqP7RXWC7NQ2gn0m4yxl8.png?width=896&height=1280`,
-                                        srcSet: `https://framerusercontent.com/images/My7SNbGqP7RXWC7NQ2gn0m4yxl8.png?scale-down-to=1024&width=896&height=1280 716w,https://framerusercontent.com/images/My7SNbGqP7RXWC7NQ2gn0m4yxl8.png?width=896&height=1280 896w`,
+                                        src: `../../assets/images/unsplash-japanese-restaurant-kitchen.jpg`,
+                                        srcSet: `../../assets/images/unsplash-japanese-restaurant-kitchen.jpg 896w`,
                                       },
-                                      `Sidewalk`
+                                      `Chefs preparing food behind a Japanese restaurant curtain`
                                     ),
                                     variant: $(`fXz2uPEpF`),
                                     width: `100%`,
@@ -6166,10 +6167,10 @@ function so() {
                                       {
                                         pixelHeight: 1280,
                                         pixelWidth: 896,
-                                        src: `https://framerusercontent.com/images/uEuzLmHidyU1NDRflf2P1Y4ylsY.png?width=896&height=1280`,
-                                        srcSet: `https://framerusercontent.com/images/uEuzLmHidyU1NDRflf2P1Y4ylsY.png?scale-down-to=1024&width=896&height=1280 716w,https://framerusercontent.com/images/uEuzLmHidyU1NDRflf2P1Y4ylsY.png?width=896&height=1280 896w`,
+                                        src: `../../assets/images/unsplash-yakitori-smoky-grill.jpg`,
+                                        srcSet: `../../assets/images/unsplash-yakitori-smoky-grill.jpg 896w`,
                                       },
-                                      `Woman On The Sofa`
+                                      `Yakitori skewers grilling in a smoky restaurant`
                                     ),
                                   }),
                                 }),
