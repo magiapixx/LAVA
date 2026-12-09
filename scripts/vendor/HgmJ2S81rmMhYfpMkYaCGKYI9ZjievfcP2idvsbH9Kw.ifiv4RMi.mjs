@@ -6258,7 +6258,7 @@ function so() {
                                         style: {
                                           "--framer-text-color": `var(--token-f29541d4-a784-41e4-8dc3-507539dde244, rgb(10, 10, 10))`,
                                         },
-                                        children: `Our commitment starts with careful research, thoughtful sourcing, and rigorous quality checks. We continually refine our charcoal briquettes to deliver consistent heat and dependable performance, so every batch meets the standards our customers expect.`,
+                                        children: `Our commitment is to provide dependable charcoal energy through consistently high-quality briquettes. Ongoing research and development helps us improve the materials and production process, so each batch delivers reliable heat and performance you can count on.`,
                                       }),
                                     }),
                                     className: `framer-13zorn`,
