@@ -477,7 +477,7 @@ function $() {
             WiHQPsN4S: `service`,
             xRmFctSM4: `introduction`,
           },
-          page: x(() => import("./HgmJ2S81rmMhYfpMkYaCGKYI9ZjievfcP2idvsbH9Kw.ifiv4RMi.mjs")),
+          page: x(() => import("./HgmJ2S81rmMhYfpMkYaCGKYI9ZjievfcP2idvsbH9Kw.ifiv4RMi.mjs?v=1")),
           path: `/`,
         },
         qJ4Vqcweh: {
