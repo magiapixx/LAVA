@@ -2,6 +2,17 @@ html {
   scroll-behavior: auto !important;
 }
 
+.lava-appear-element {
+  will-change: opacity, transform, filter;
+  transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lava-appear-element {
+    will-change: auto;
+  }
+}
+
 header [data-lava-name="Logo"] {
   display: none !important;
 }

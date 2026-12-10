@@ -20,37 +20,222 @@ if (lenis) {
 }
 
 function initScrollReveals() {
-  const elements = [...document.querySelectorAll("[data-lava-appear-id]")].filter(
-    (element) => !element.closest('[data-lava-name="Hero"]')
-  );
-  if (!elements.length) return;
+  const springReveal = (y, delay = 0, fromOpacity = 1, toOpacity = 1) => ({
+    from: { y, opacity: fromOpacity },
+    to: { y: 0, opacity: toOpacity },
+    delay,
+    duration: 0.8,
+    ease: "power3.out"
+  });
+  const appearAnimations = {
+    "2uznpr": springReveal(-160, 0.4),
+    "19rsntd": springReveal(-160, 0.4),
+    "1orzczn": springReveal(160, 2.5),
+    "1w7fi1t": springReveal(160, 2.7),
+    "12i5vpn": springReveal(160, 2.9),
+    "1w6mh46": springReveal(160, 3.1),
+    "1tfygq8": springReveal(160, 3.2),
+    "jggmdm": springReveal(160, 2.5),
+    "15saqbs": springReveal(48, 2.7, 0.001, 0.7),
+    "1pxampu": springReveal(48, 0.3, 0.001),
+    "1shtx21": springReveal(160, 0.4, 0.001),
+    "1ggshxd": {
+      ...springReveal(18, 0, 0.001),
+      duration: 0.6
+    },
+    "xuf8wz": springReveal(160, 0.4, 0.001),
+    "1vkm8vg": springReveal(160, 0.4, 0.001),
+    "12dqr2p": springReveal(160, 0.4, 0.001),
+    "letyxj": springReveal(160, 0.5)
+  };
+
+  document.querySelectorAll("[data-lava-appear-id]").forEach((element) => {
+    if (
+      !element.getClientRects().length ||
+      element.closest('[data-lava-name="Hero"]')
+    ) return;
+
+    const animation = appearAnimations[element.getAttribute("data-lava-appear-id")];
+    if (!animation) return;
+
+    if (reducedMotion) {
+      gsap.set(element, animation.to);
+      return;
+    }
+
+    element.classList.add("lava-appear-element");
+    gsap.set(element, animation.from);
+
+    ScrollTrigger.create({
+      trigger: element,
+      start: "top bottom",
+      once: true,
+      onEnter: () => gsap.to(element, {
+        ...animation.to,
+        delay: animation.delay,
+        duration: animation.duration,
+        ease: animation.ease,
+        overwrite: "auto"
+      })
+    });
+  });
+}
+
+function animateOnScroll(elements, trigger, {
+  start = "top 78%",
+  y = 30,
+  duration = 0.8,
+  delay = 0,
+  stagger = 0
+} = {}) {
+  const targets = elements.filter((element) => element?.getClientRects().length > 0);
+  if (!targets.length) return;
 
   if (reducedMotion) {
-    gsap.set(elements, { autoAlpha: 1, y: 0 });
+    gsap.set(targets, { opacity: 1, y: 0 });
     return;
   }
 
-  elements.forEach((element) => {
-    gsap.fromTo(
-      element,
-      { autoAlpha: 0, y: 28 },
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: element,
-          start: "top 88%",
-          once: true
-        }
+  targets.forEach((element) => element.classList.add("lava-appear-element"));
+  gsap.fromTo(
+    targets,
+    { opacity: 0, y },
+    {
+      opacity: 1,
+      y: 0,
+      duration,
+      delay,
+      stagger,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger,
+        start,
+        once: true
       }
-    );
+    }
+  );
+}
+
+function initCommitmentReveal() {
+  const section = document.querySelector("#numbers");
+  if (!section) return;
+
+  const label = [...section.querySelectorAll('[data-lava-name="Dark"]')].find(
+    (element) => element.getClientRects().length > 0
+  );
+  const heading = [...section.querySelectorAll("h2")].find(
+    (element) => element.getClientRects().length > 0
+  );
+  const description = [...section.querySelectorAll("p")].find(
+    (element) =>
+      element.getClientRects().length > 0 &&
+      element.textContent.trim().startsWith("Our commitment is")
+  );
+
+  animateOnScroll([label, heading, description], section, { stagger: 0.12 });
+}
+
+function initWorksReveal() {
+  const section = document.querySelector("#works");
+  if (!section) return;
+
+  const label = [...section.querySelectorAll('[data-lava-name="Dark"]')].find(
+    (element) => element.getClientRects().length > 0
+  );
+  const heading = [...section.querySelectorAll("h2")].find(
+    (element) => element.getClientRects().length > 0
+  );
+  const details = [...section.querySelectorAll('[data-lava-name="Right"]')].find(
+    (element) => element.getClientRects().length > 0
+  );
+
+  animateOnScroll([label, heading, details], section, { stagger: 0.12 });
+
+  const cards = [...section.querySelectorAll(
+    'a[data-lava-name="Desktop"], a[data-lava-name="Mobile"]'
+  )].filter((card) => card.getClientRects().length > 0);
+  cards.forEach((card, index) => {
+    animateOnScroll([card], card, {
+      start: "top 88%",
+      y: 36,
+      delay: (index % 2) * 0.1
+    });
+  });
+}
+
+function initWhyChooseReveal() {
+  const section = document.querySelector("#why-choose");
+  if (!section) return;
+
+  const label = section.querySelector('[data-lava-name="Dark"]');
+  const heading = [...section.querySelectorAll("h2")].find(
+    (element) => element.getClientRects().length > 0
+  );
+  const details = section.querySelector('[data-lava-name="Right"]');
+  animateOnScroll([label, heading, details], section, { stagger: 0.12 });
+
+  const cards = [...section.querySelectorAll('[data-lava-name="Why Choose"]')].filter(
+    (card) => card.getClientRects().length > 0
+  );
+  cards.forEach((card, index) => {
+    animateOnScroll([card], card, {
+      start: "top 88%",
+      y: 36,
+      delay: (index % 2) * 0.1
+    });
+  });
+}
+
+function initServiceReveal() {
+  const section = document.querySelector("#service");
+  if (!section) return;
+
+  const heading = section.querySelector(
+    ':scope > [data-lava-name="Container"] > [data-lava-name="Title"]'
+  );
+  animateOnScroll([heading], section, { y: 32 });
+
+  const cards = [...section.querySelectorAll('[data-lava-name="Content"]')].filter(
+    (card) => card.getClientRects().length > 0
+  );
+  cards.forEach((card, index) => {
+    animateOnScroll([card], card, {
+      start: "top 88%",
+      y: 36,
+      delay: (index % 2) * 0.1
+    });
+  });
+}
+
+function initFaqReveal() {
+  const section = document.querySelector("#faq");
+  if (!section) return;
+
+  const heading = section.querySelector(
+    ':scope > [data-lava-name="Container"] > [data-lava-name="Content"]'
+  );
+  animateOnScroll([heading], section, { y: 32 });
+
+  const rows = [...section.querySelectorAll('[tabindex="0"]')]
+    .filter((item) => item.getClientRects().length > 0)
+    .map((item) => item.parentElement)
+    .filter(Boolean);
+  rows.forEach((row, index) => {
+    animateOnScroll([row], row, {
+      start: "top 88%",
+      y: 24,
+      delay: (index % 2) * 0.08,
+      duration: 0.6
+    });
   });
 }
 
 function initHeroAnimation() {
-  document.querySelectorAll('#main [data-lava-name="Hero"]').forEach((hero) => {
+  const activeHeroes = [...document.querySelectorAll('#main [data-lava-name="Hero"]')].filter(
+    (hero) => hero.getClientRects().length > 0
+  );
+
+  activeHeroes.forEach((hero) => {
     const layers = ["1", "2", "3"].map((name) =>
       hero.querySelector(`[data-lava-name="${name}"]`)
     );
@@ -132,6 +317,41 @@ function initIntroductionScrollMotion() {
         end: "bottom top",
         scrub: 0.8
       }
+    }
+  );
+}
+
+function initIntroductionTitleReveal() {
+  const section = document.querySelector("#introduction");
+  if (!section) return;
+
+  const headings = [
+    section.querySelector('[data-lava-name="Line 1"] h1'),
+    section.querySelector('[data-lava-name="Line2"] h2')
+  ].filter(Boolean);
+  const letters = headings.flatMap((heading) =>
+    [...heading.querySelectorAll("span")].filter(
+      (span) => !span.querySelector("span") && span.textContent.trim()
+    )
+  );
+  if (!letters.length) return;
+
+  if (reducedMotion) {
+    gsap.set(letters, { clearProps: "opacity,transform" });
+    return;
+  }
+
+  gsap.fromTo(
+    letters,
+    { opacity: 0.001, y: 30 },
+    {
+      opacity: 1,
+      y: 0,
+      duration: 0.7,
+      delay: 0.1,
+      stagger: 0.08,
+      ease: "power3.out",
+      clearProps: "opacity,transform"
     }
   );
 }
@@ -264,34 +484,6 @@ function initProductCardHovers() {
   });
 }
 
-function initServiceDescriptionMotion() {
-  const descriptions = document.querySelectorAll(
-    '#main section[data-lava-name="Service"] [data-lava-name="Description"]:not([data-lava-appear-id])'
-  );
-
-  descriptions.forEach((description) => {
-    if (reducedMotion) {
-      gsap.set(description, { y: 0 });
-      return;
-    }
-
-    gsap.fromTo(
-      description,
-      { y: 50 },
-      {
-        y: 0,
-        duration: 0.3,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: description,
-          start: "top 85%",
-          once: true
-        }
-      }
-    );
-  });
-}
-
 function initProjectDetailAnimations() {
   const project = document.querySelector('#main [data-lava-name="Detail Project"]');
   if (!project) return;
@@ -342,31 +534,20 @@ function initProjectDetailAnimations() {
   });
 }
 
-function initNavigationContactEntrance() {
-  const targets = document.querySelectorAll(
-    '#main [data-lava-name="Navigation & Contact"]:not([data-lava-appear-id])'
-  );
+function initFooterReveal() {
+  document.querySelectorAll("#main footer").forEach((footer) => {
+    const container = footer.querySelector(':scope > [data-lava-name="Container"]');
+    if (!container) return;
 
-  targets.forEach((target) => {
-    if (reducedMotion) {
-      gsap.set(target, { y: 0 });
-      return;
-    }
-
-    gsap.fromTo(
-      target,
-      { y: 50 },
-      {
-        y: 0,
-        duration: 0.3,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: target,
-          start: "top 85%",
-          once: true
-        }
-      }
-    );
+    [...container.children]
+      .filter((group) => group.getClientRects().length > 0)
+      .forEach((group, index) => {
+        animateOnScroll([group], group, {
+          start: "top bottom",
+          y: 30,
+          delay: (index % 2) * 0.08
+        });
+      });
   });
 }
 
@@ -1134,13 +1315,17 @@ function initForms() {
 
 function init() {
   initHeroAnimation();
+  initIntroductionTitleReveal();
   initIntroductionScrollMotion();
   initScrollReveals();
+  initCommitmentReveal();
+  initWorksReveal();
+  initWhyChooseReveal();
   initCounters();
   initProductCardHovers();
-  initServiceDescriptionMotion();
+  initServiceReveal();
   initProjectDetailAnimations();
-  initNavigationContactEntrance();
+  initFooterReveal();
   initFramerButtonEffects();
   initFramerHoverVariants();
   initCommitmentSlideshow();
@@ -1151,6 +1336,7 @@ function init() {
   initHeaderLocation();
   initMenu();
   initFaq();
+  initFaqReveal();
   initServicePortrait();
   initForms();
 
