@@ -7882,6 +7882,7 @@
     const elements = [...document.querySelectorAll("[data-lava-appear-id]")].filter(
       (element) => !element.closest('[data-lava-name="Hero"]')
     );
+    if (!elements.length) return;
     if (reducedMotion) {
       gsapWithCSS.set(elements, { autoAlpha: 1, y: 0 });
       return;
@@ -7936,6 +7937,363 @@
         1.5
       );
     });
+  }
+  function initIntroductionScrollMotion() {
+    const section = document.querySelector("#introduction");
+    if (!section) return;
+    const leftHeading = section.querySelector('[data-lava-name="Line 1"] h1');
+    const rightHeading = section.querySelector('[data-lava-name="Line2"] h2');
+    if (!leftHeading || !rightHeading) return;
+    if (reducedMotion) {
+      gsapWithCSS.set([leftHeading, rightHeading], { x: 0 });
+      return;
+    }
+    gsapWithCSS.fromTo(
+      leftHeading,
+      { x: 0 },
+      {
+        x: -800,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.8
+        }
+      }
+    );
+    gsapWithCSS.fromTo(
+      rightHeading,
+      { x: 0 },
+      {
+        x: 800,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.8
+        }
+      }
+    );
+  }
+  function initCounters() {
+    const section = document.querySelector('#main [data-lava-name="Counter"]');
+    if (!section) return;
+    const targets = [
+      { label: /Client\s+Revenue/i, value: 190 },
+      { label: /Client\s+Retention/i, value: 92 },
+      { label: /individuals\s+Rate/i, value: 32 }
+    ];
+    section.querySelectorAll('[data-lava-name="Default"]').forEach((counter) => {
+      const target = targets.find(({ label }) => label.test(counter.textContent));
+      const headings = [...counter.querySelectorAll("h3")];
+      if (!target || !headings.length) return;
+      const suffix = headings.some((heading) => heading.textContent.includes("%")) ? "%" : "";
+      const renderValue = (value) => `${Math.round(value)}${suffix}`;
+      const setValue = (value) => headings.forEach((heading) => heading.textContent = renderValue(value));
+      if (reducedMotion) {
+        gsapWithCSS.set(counter, { autoAlpha: 1, y: 0 });
+        setValue(target.value);
+        return;
+      }
+      gsapWithCSS.fromTo(
+        counter,
+        { autoAlpha: 0, y: 30 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 3,
+          delay: 0.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: counter,
+            start: "top 85%",
+            once: true
+          }
+        }
+      );
+      const progress = { value: 0 };
+      gsapWithCSS.to(progress, {
+        value: target.value,
+        duration: 1,
+        ease: "power1.out",
+        roundProps: "value",
+        scrollTrigger: {
+          trigger: counter,
+          start: "top 85%",
+          once: true
+        },
+        onUpdate: () => setValue(progress.value)
+      });
+    });
+  }
+  function initProductCardHovers() {
+    const cards = document.querySelectorAll(
+      '#main a[data-lava-name="Desktop"], #main a[data-lava-name="Mobile"]'
+    );
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    cards.forEach((card) => {
+      const image = card.querySelector("img");
+      const detail = card.querySelector('[data-lava-name^="Detail"]');
+      if (!image) return;
+      let pointerInside = false;
+      let focused = false;
+      let pressed = false;
+      function setActive() {
+        const hovering = canHover && pointerInside || focused;
+        const active = hovering || pressed;
+        card.classList.toggle("hover", hovering);
+        card.classList.toggle("pressed", pressed);
+        gsapWithCSS.killTweensOf(image);
+        gsapWithCSS.to(image, {
+          scale: active && !reducedMotion ? 1.1 : 1,
+          duration: reducedMotion ? 0 : 0.6,
+          ease: "power2.out",
+          overwrite: true
+        });
+        if (!detail) return;
+        gsapWithCSS.killTweensOf(detail);
+        gsapWithCSS.to(detail, {
+          bottom: active ? 0 : -40,
+          duration: reducedMotion ? 0 : 0.4,
+          ease: "power3.out",
+          overwrite: true
+        });
+      }
+      card.addEventListener("pointerenter", () => {
+        pointerInside = true;
+        setActive();
+      });
+      card.addEventListener("pointerleave", () => {
+        pointerInside = false;
+        pressed = false;
+        setActive();
+      });
+      card.addEventListener("pointerdown", () => {
+        if (card.dataset.lavaName !== "Mobile") return;
+        pressed = true;
+        setActive();
+      });
+      card.addEventListener("pointerup", () => {
+        pressed = false;
+        setActive();
+      });
+      card.addEventListener("pointercancel", () => {
+        pressed = false;
+        setActive();
+      });
+      card.addEventListener("focusin", () => {
+        focused = card.matches(":focus-visible");
+        setActive();
+      });
+      card.addEventListener("focusout", (event) => {
+        focused = card.contains(event.relatedTarget) && card.matches(":focus-visible");
+        setActive();
+      });
+    });
+  }
+  function initServiceDescriptionMotion() {
+    const descriptions = document.querySelectorAll(
+      '#main section[data-lava-name="Service"] [data-lava-name="Description"]:not([data-lava-appear-id])'
+    );
+    descriptions.forEach((description) => {
+      if (reducedMotion) {
+        gsapWithCSS.set(description, { y: 0 });
+        return;
+      }
+      gsapWithCSS.fromTo(
+        description,
+        { y: 50 },
+        {
+          y: 0,
+          duration: 0.3,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: description,
+            start: "top 85%",
+            once: true
+          }
+        }
+      );
+    });
+  }
+  function initProjectDetailAnimations() {
+    const project = document.querySelector('#main [data-lava-name="Detail Project"]');
+    if (!project) return;
+    const detail = project.querySelector('[data-lava-name="Detail"]');
+    const images = [...document.querySelectorAll(
+      '#main [data-lava-name="Image 2"], #main [data-lava-name="Image 7"], #main [data-lava-name="Image 8"]'
+    )].filter((image) => window.getComputedStyle(image).transform !== "none");
+    if (reducedMotion) {
+      if (detail) gsapWithCSS.set(detail, { y: 0 });
+      gsapWithCSS.set(images, { scale: 1 });
+      return;
+    }
+    if (detail) {
+      gsapWithCSS.fromTo(
+        detail,
+        { y: 50 },
+        {
+          y: 0,
+          duration: 0.3,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: detail,
+            start: "top 85%",
+            once: true
+          }
+        }
+      );
+    }
+    images.forEach((image) => {
+      gsapWithCSS.fromTo(
+        image,
+        { scale: 1.25 },
+        {
+          scale: 1,
+          duration: 0.3,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: image,
+            start: "top 85%",
+            once: true
+          }
+        }
+      );
+    });
+  }
+  function initNavigationContactEntrance() {
+    const targets = document.querySelectorAll(
+      '#main [data-lava-name="Navigation & Contact"]:not([data-lava-appear-id])'
+    );
+    targets.forEach((target) => {
+      if (reducedMotion) {
+        gsapWithCSS.set(target, { y: 0 });
+        return;
+      }
+      gsapWithCSS.fromTo(
+        target,
+        { y: 50 },
+        {
+          y: 0,
+          duration: 0.3,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: target,
+            start: "top 85%",
+            once: true
+          }
+        }
+      );
+    });
+  }
+  function initFramerButtonEffects() {
+    const buttons = document.querySelectorAll(
+      '#main a.lava-j01zZ.lava-v-4583v4[data-lava-name="Light"]'
+    );
+    buttons.forEach((button) => {
+      let pointerInside = false;
+      let focused = false;
+      let pressed = false;
+      function setState() {
+        button.classList.toggle("hover", pointerInside || focused || pressed);
+        button.classList.toggle("pressed", pressed);
+      }
+      button.addEventListener("pointerenter", () => {
+        pointerInside = true;
+        setState();
+      });
+      button.addEventListener("pointerleave", () => {
+        pointerInside = false;
+        pressed = false;
+        setState();
+      });
+      button.addEventListener("pointerdown", () => {
+        pressed = true;
+        setState();
+      });
+      button.addEventListener("pointerup", () => {
+        pressed = false;
+        setState();
+      });
+      button.addEventListener("pointercancel", () => {
+        pressed = false;
+        setState();
+      });
+      button.addEventListener("focusin", () => {
+        focused = button.matches(":focus-visible");
+        setState();
+      });
+      button.addEventListener("focusout", (event) => {
+        focused = button.contains(event.relatedTarget);
+        setState();
+      });
+      button.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        pressed = true;
+        setState();
+      });
+      button.addEventListener("keyup", () => {
+        pressed = false;
+        setState();
+      });
+      button.addEventListener("blur", () => {
+        focused = false;
+        pressed = false;
+        setState();
+      });
+    });
+  }
+  function initFramerHoverVariants() {
+    const targets = document.querySelectorAll(
+      ".lava-KLlI8.lava-v-1ozfny5, .lava-2hs7u.lava-v-wh6drm"
+    );
+    targets.forEach((target) => {
+      let pointerInside = false;
+      let focused = false;
+      function setHoverState() {
+        target.classList.toggle("hover", pointerInside || focused);
+      }
+      target.addEventListener("pointerenter", () => {
+        pointerInside = true;
+        setHoverState();
+      });
+      target.addEventListener("pointerleave", () => {
+        pointerInside = false;
+        setHoverState();
+      });
+      target.addEventListener("focusin", () => {
+        focused = target.matches(":focus-visible");
+        setHoverState();
+      });
+      target.addEventListener("focusout", (event) => {
+        focused = target.contains(event.relatedTarget) && target.matches(":focus-visible");
+        setHoverState();
+      });
+    });
+  }
+  function initNotFoundAnimations() {
+    const gallery = document.querySelector("#lava-404-gallery-track");
+    if (gallery && !reducedMotion) {
+      gsapWithCSS.to(gallery, {
+        rotationY: 360,
+        duration: 360 / 22,
+        ease: "none",
+        repeat: -1
+      });
+    }
+    const content = document.querySelectorAll(".lava-404-entrance");
+    if (!content.length) return;
+    if (reducedMotion) {
+      gsapWithCSS.set(content, { autoAlpha: 1, y: 0 });
+      return;
+    }
+    gsapWithCSS.fromTo(
+      content,
+      { autoAlpha: 0, y: 48 },
+      { autoAlpha: 1, y: 0, duration: 0.8, delay: 0.1, stagger: 0.08, ease: "power3.out" }
+    );
   }
   function initMarquees() {
     document.querySelectorAll('section[data-lava-name="Brands"] ul, footer ul').forEach((track) => {
@@ -8061,6 +8419,24 @@
     const closeButton = overlay.querySelector(".lava-menu-close");
     let activeTrigger = null;
     let isOpen = false;
+    const triggerStates = new Map(
+      triggers.map((trigger) => [
+        trigger,
+        {
+          pointerInside: false,
+          focused: false,
+          open: false
+        }
+      ])
+    );
+    function updateTriggerState(trigger) {
+      const state = triggerStates.get(trigger);
+      if (!state) return;
+      const hovering = state.pointerInside || state.focused;
+      trigger.classList.toggle("hover", hovering);
+      trigger.classList.toggle("lava-v-1n963yy", !state.open);
+      trigger.classList.toggle("lava-v-ctr1nv", state.open);
+    }
     function updateClock() {
       const now = /* @__PURE__ */ new Date();
       overlay.querySelector("[data-menu-date]").textContent = new Intl.DateTimeFormat("en-US", {
@@ -8082,6 +8458,8 @@
       overlay.hidden = false;
       overlay.setAttribute("aria-hidden", "false");
       document.body.classList.add("lava-menu-open");
+      triggerStates.get(trigger).open = true;
+      updateTriggerState(trigger);
       if (lenis) lenis.stop();
       triggers.forEach((item) => item.setAttribute("aria-expanded", "true"));
       if (reducedMotion) {
@@ -8100,7 +8478,12 @@
     function closeMenu(restoreFocus = true) {
       if (!isOpen) return;
       isOpen = false;
-      triggers.forEach((item) => item.setAttribute("aria-expanded", "false"));
+      triggers.forEach((item) => {
+        item.setAttribute("aria-expanded", "false");
+        const state = triggerStates.get(item);
+        state.open = false;
+        updateTriggerState(item);
+      });
       const finish = () => {
         overlay.hidden = true;
         overlay.setAttribute("aria-hidden", "true");
@@ -8121,6 +8504,22 @@
       trigger.setAttribute("aria-haspopup", "dialog");
       trigger.setAttribute("aria-controls", overlay.id);
       trigger.setAttribute("aria-expanded", "false");
+      trigger.addEventListener("pointerenter", () => {
+        triggerStates.get(trigger).pointerInside = true;
+        updateTriggerState(trigger);
+      });
+      trigger.addEventListener("pointerleave", () => {
+        triggerStates.get(trigger).pointerInside = false;
+        updateTriggerState(trigger);
+      });
+      trigger.addEventListener("focusin", () => {
+        triggerStates.get(trigger).focused = trigger.matches(":focus-visible");
+        updateTriggerState(trigger);
+      });
+      trigger.addEventListener("focusout", (event) => {
+        triggerStates.get(trigger).focused = trigger.contains(event.relatedTarget) && trigger.matches(":focus-visible");
+        updateTriggerState(trigger);
+      });
       trigger.addEventListener("click", () => isOpen ? closeMenu() : openMenu(trigger));
       trigger.addEventListener("keydown", (event) => {
         if (event.key !== "Enter" && event.key !== " ") return;
@@ -8351,7 +8750,16 @@
   }
   function init4() {
     initHeroAnimation();
+    initIntroductionScrollMotion();
     initScrollReveals();
+    initCounters();
+    initProductCardHovers();
+    initServiceDescriptionMotion();
+    initProjectDetailAnimations();
+    initNavigationContactEntrance();
+    initFramerButtonEffects();
+    initFramerHoverVariants();
+    initNotFoundAnimations();
     initMarquees();
     initShowcaseVideos();
     initHeaderLocation();

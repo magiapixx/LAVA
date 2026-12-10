@@ -238,10 +238,6 @@ body.lava-menu-open {
   will-change: transform, opacity;
 }
 
-#main section[data-lava-name="Service"] [data-lava-name="Description"] {
-  transform: none !important;
-}
-
 .lava-form-status {
   margin-top: 12px;
   color: inherit;
@@ -251,6 +247,97 @@ body.lava-menu-open {
 .lava-form-status a {
   color: inherit;
   text-underline-offset: 3px;
+}
+
+.lava-j01zZ.lava-v-4583v4 {
+  transition: background-color 0.3s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+.lava-j01zZ.lava-v-4583v4 .lava-1jzrly4 p {
+  transition: color 0.3s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+.lava-j01zZ.lava-v-4583v4 .lava-1f3mrjx {
+  transition:
+    bottom 0.35s cubic-bezier(0.44, 0, 0.56, 1),
+    height 0.35s cubic-bezier(0.44, 0, 0.56, 1),
+    left 0.35s cubic-bezier(0.44, 0, 0.56, 1),
+    right 0.35s cubic-bezier(0.44, 0, 0.56, 1),
+    width 0.35s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+.lava-j01zZ.lava-v-4583v4.hover {
+  background-color: var(--token-68ad9c5e-c575-402d-a1b5-a8755b70dbce, #e9e8e5) !important;
+}
+
+.lava-j01zZ.lava-v-4583v4.pressed {
+  background-color: var(--token-05c8fc94-9d88-4996-8c43-5ba6b09ba5c8, #111) !important;
+}
+
+.lava-j01zZ.lava-v-4583v4.hover .lava-1jzrly4,
+.lava-j01zZ.lava-v-4583v4.pressed .lava-1jzrly4 {
+  --extracted-r6o4lv: var(--token-61554433-7bdb-4b29-9de8-221add126b06, #fff) !important;
+}
+
+.lava-0ewQt .lava-1w2ntay,
+.lava-0ewQt .lava-mq5whr {
+  transition:
+    width 0.4s cubic-bezier(0.44, 0, 0.56, 1),
+    transform 0.4s cubic-bezier(0.44, 0, 0.56, 1),
+    top 0.4s cubic-bezier(0.44, 0, 0.56, 1),
+    bottom 0.4s cubic-bezier(0.44, 0, 0.56, 1),
+    left 0.4s cubic-bezier(0.44, 0, 0.56, 1),
+    right 0.4s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+.lava-0ewQt.lava-v-ctr1nv [data-lava-name="Line"]:first-child {
+  transform: rotate(-20deg) !important;
+}
+
+.lava-0ewQt.lava-v-ctr1nv [data-lava-name="Line"]:last-child {
+  transform: rotate(20deg) !important;
+}
+
+.lava-0ewQt.lava-v-ctr1nv.hover [data-lava-name="Line"]:first-child {
+  transform: rotate(-35deg) !important;
+}
+
+.lava-0ewQt.lava-v-ctr1nv.hover [data-lava-name="Line"]:last-child {
+  transform: rotate(35deg) !important;
+}
+
+.lava-KLlI8.lava-v-1ozfny5 .lava-b9vggr,
+.lava-KLlI8.lava-v-1ozfny5 .lava-jrt42f {
+  transition:
+    top 0.4s cubic-bezier(0.44, 0, 0.56, 1),
+    bottom 0.4s cubic-bezier(0.44, 0, 0.56, 1),
+    left 0.4s cubic-bezier(0.44, 0, 0.56, 1),
+    right 0.4s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+.lava-2hs7u.lava-v-wh6drm {
+  transition: background-color 0.4s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+.lava-2hs7u.lava-v-wh6drm.hover {
+  background-color: var(--token-4fb4d07f-2ebb-440a-950e-b486fbf04d7b, #2b2b2b) !important;
+}
+
+.lava-2hs7u.lava-v-wh6drm.hover svg {
+  color: var(--token-61554433-7bdb-4b29-9de8-221add126b06, #fff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lava-j01zZ.lava-v-4583v4,
+  .lava-j01zZ.lava-v-4583v4 .lava-1jzrly4 p,
+  .lava-j01zZ.lava-v-4583v4 .lava-1f3mrjx,
+  .lava-0ewQt .lava-1w2ntay,
+  .lava-0ewQt .lava-mq5whr,
+  .lava-KLlI8.lava-v-1ozfny5 .lava-b9vggr,
+  .lava-KLlI8.lava-v-1ozfny5 .lava-jrt42f,
+  .lava-2hs7u.lava-v-wh6drm {
+    transition-duration: 0s;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -328,10 +415,54 @@ body.lava-menu-open {
   }
 }
 
+.lava-404-gallery {
+  width: 220px;
+  height: 160px;
+  margin: 34px 0 42px;
+  perspective: 760px;
+}
+
+.lava-404-gallery-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.lava-404-gallery img {
+  position: absolute;
+  inset: 0;
+  width: 220px;
+  height: 160px;
+  margin: auto;
+  border-radius: 6px;
+  object-fit: cover;
+  backface-visibility: hidden;
+}
+
+.lava-404-gallery img:nth-child(1) { transform: rotateY(0deg) translateZ(209px); }
+.lava-404-gallery img:nth-child(2) { transform: rotateY(60deg) translateZ(209px); }
+.lava-404-gallery img:nth-child(3) { transform: rotateY(120deg) translateZ(209px); }
+.lava-404-gallery img:nth-child(4) { transform: rotateY(180deg) translateZ(209px); }
+.lava-404-gallery img:nth-child(5) { transform: rotateY(240deg) translateZ(209px); }
+.lava-404-gallery img:nth-child(6) { transform: rotateY(300deg) translateZ(209px); }
+
+.lava-404-entrance {
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
+  }
+
+  .lava-404-gallery-track {
+    transform: none !important;
+  }
+
+  .lava-404-entrance {
+    will-change: auto;
   }
 }
