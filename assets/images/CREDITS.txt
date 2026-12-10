@@ -24,5 +24,7 @@ https://unsplash.com/photos/a-man-with-a-headband-on-smiling-at-the-camera-4X-zG
 The Binchotan charcoal log image was supplied by the user as a Gemini-generated image and cropped to 896x896 for the product card and detail page. Other images are cropped and resized to 896x896 for the product cards.
 The Ogatan charcoal briquette image was supplied by the user as Gemini_Generated_Image_o7ujueo7ujueo7uj.jpeg and center-cropped from 1024x768 to 896x896 for the product card and detail page.
 The Shisha Charcoal Briquette image was supplied by the user as Gemini_Generated_Image_rtmtjirtmtjirtmt.jpeg and center-cropped from 1024x768 to 896x896 for the product card and detail page. The cube artwork is displayed at 70% scale on a white 896x896 canvas.
-The Hardwood Lump Charcoal image was supplied by the user as Gemini_Generated_Image_iixihniixihniixi.jpeg and center-cropped from 1024x768 to 896x896 for the product card and detail page.
+The Premium Hardwood Charcoal image was supplied by the user as Gemini_Generated_Image_iixihniixihniixi.jpeg and center-cropped from 1024x768 to 896x896 for the product card and detail page.
 Images are used under the Unsplash License: https://unsplash.com/license
+
+Referenced raster images are delivered as WebP. Theme favicons and insert cursor icons are SVG.

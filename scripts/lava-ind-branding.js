@@ -26,9 +26,9 @@
     }
   ];
   const heroImageSources = new Map([
-    ["1", "/assets/images/hero-charcoal-zhijian-dai.jpg"],
-    ["2", "/assets/images/hero-charcoal-zhenzhong-liu.jpg"],
-    ["3", "/assets/images/hero-charcoal-matheus-protzen.jpg"]
+    ["1", "/assets/images/hero-charcoal-zhijian-dai.webp"],
+    ["2", "/assets/images/hero-charcoal-zhenzhong-liu.webp"],
+    ["3", "/assets/images/hero-charcoal-matheus-protzen.webp"]
   ]);
 
   function hideProductCardPopup() {
