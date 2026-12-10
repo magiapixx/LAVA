@@ -3,24 +3,33 @@
     {
       heading: "Akira Mori as a Brand Strategist",
       description: "Shapes a distinct voice and direction that connects our charcoal heritage with the people who use it.",
+      portrait: "/assets/images/team-akira-mori.webp",
       skills: ["Brand Strategy", "Positioning", "Storytelling", "Market Research", "Art Direction", "Naming"]
     },
     {
       heading: "Naomi Kato as a Packaging Designer",
       description: "Builds clear, tactile product identities across packaging, typography, and materials.",
+      portrait: "/assets/images/team-naomi-kato.webp",
       skills: ["Packaging", "Typography", "Material Research", "Layout", "Print Production", "Sustainability"]
     },
     {
       heading: "Ren Sato as a Visual Storyteller",
       description: "Turns our craft, heat, and texture into visual stories that move across every channel.",
+      portrait: "/assets/images/team-ren-sato.webp",
       skills: ["Photography", "Motion", "Editing", "Lighting", "Art Direction", "Visual Narratives"]
     },
     {
       heading: "Yuki Tanaka as a Digital Designer",
       description: "Creates accessible digital experiences that make LAVA products and enquiries easy to explore.",
+      portrait: "/assets/images/team-yuki-tanaka.webp",
       skills: ["Web Design", "Prototyping", "Accessibility", "Interaction", "Responsive Design", "Digital Design"]
     }
   ];
+  const heroImageSources = new Map([
+    ["1", "/assets/images/hero-charcoal-zhijian-dai.jpg"],
+    ["2", "/assets/images/hero-charcoal-zhenzhong-liu.jpg"],
+    ["3", "/assets/images/hero-charcoal-matheus-protzen.jpg"]
+  ]);
 
   function hideProductCardPopup() {
     if (document.getElementById("lava-product-card-popup-style")) return;
@@ -38,6 +47,19 @@
 
       letters[1].remove();
       letters[2].textContent = "D";
+    });
+  }
+
+  function updateHeroImages() {
+    document.querySelectorAll('#main [data-lava-name="Hero"]').forEach((hero) => {
+      heroImageSources.forEach((source, layer) => {
+        const image = hero.querySelector(`[data-lava-name="${layer}"] img`);
+        if (!image || image.getAttribute("src") === source) return;
+
+        image.removeAttribute("srcset");
+        image.removeAttribute("sizes");
+        image.setAttribute("src", source);
+      });
     });
   }
 
@@ -133,11 +155,20 @@
     const section = document.querySelector('#main section[data-lava-name="Service"]');
     if (!section) return;
 
+    const eyebrow = [...section.querySelectorAll("p")].find((item) => item.textContent.trim() === "Our Services");
+    if (eyebrow) eyebrow.textContent = "Our Team";
+
+    const heading = section.querySelector("h2");
+    if (heading && heading.textContent.trim() === "Services") {
+      heading.textContent = "Our Team";
+    }
+
     section.querySelectorAll('[data-lava-name="Roll No"]').forEach((number) => {
       const row = number.closest('[data-lava-name="Content"]');
       const index = Number.parseInt(number.textContent.trim(), 10) - 1;
       const profile = serviceProfiles[index];
       if (!row || !profile) return;
+      row.dataset.teamPortrait = profile.portrait;
 
       const title = [...row.querySelectorAll('[data-lava-name="Left"] [data-lava-name="Text"] p')]
         .find((paragraph) => paragraph.textContent.trim() !== number.textContent.trim());
@@ -161,6 +192,7 @@
   function updatePage() {
     hideProductCardPopup();
     updateHeroBrand();
+    updateHeroImages();
     updateFaqHeading();
     updateServiceTeam();
     updateFooter();

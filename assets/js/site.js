@@ -8001,6 +8001,18 @@
     );
     videos.forEach((video) => observer.observe(video));
   }
+  function initHeaderLocation() {
+    const mapsHref = "https://maps.app.goo.gl/RGSqYLhZfqcJhfTH9";
+    const indonesiaMapsHref = "https://www.google.com/maps/search/?api=1&query=Indonesia";
+    document.querySelectorAll(`header a[href="${mapsHref}"]`).forEach((link) => {
+      link.href = indonesiaMapsHref;
+      link.querySelectorAll("p").forEach((paragraph) => {
+        if (paragraph.textContent.trim() === "Based in London") {
+          paragraph.textContent = "Based in Indonesia";
+        }
+      });
+    });
+  }
   function initMenu() {
     const triggers = [...document.querySelectorAll('[data-lava-name="Menu"][tabindex="0"]')];
     if (!triggers.length) return;
@@ -8018,7 +8030,7 @@
       <div class="lava-menu-contact" aria-label="Contact details">
         <a href="mailto:hello@brog.com"><span>Email</span><strong>hello@brog.com</strong></a>
         <a href="tel:+15108956500"><span>Phone</span><strong>(510) 895-6500</strong></a>
-        <a href="https://maps.app.goo.gl/RGSqYLhZfqcJhfTH9" target="_blank" rel="noreferrer"><span>Location</span><strong>Based in London</strong></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Indonesia" target="_blank" rel="noreferrer"><span>Location</span><strong>Based in Indonesia</strong></a>
       </div>
       <button class="lava-menu-close" type="button" aria-label="Close menu">\xD7</button>
     </div>
@@ -8190,7 +8202,6 @@
       }
       const wrapper = item.parentElement;
       if (!wrapper) return;
-      const collapsedHeight = Number.parseFloat(wrapper.style.height) || wrapper.getBoundingClientRect().height;
       answer.hidden = true;
       item.setAttribute("role", "button");
       item.setAttribute("aria-expanded", "false");
@@ -8198,35 +8209,69 @@
       item.setAttribute("aria-controls", answer.id);
       function setOpen(open) {
         if (open === (item.getAttribute("aria-expanded") === "true")) return;
+        gsapWithCSS.killTweensOf(wrapper);
+        gsapWithCSS.killTweensOf(answer);
         item.setAttribute("aria-expanded", String(open));
         item.classList.toggle("lava-faq-open", open);
+        if (reducedMotion) {
+          answer.hidden = !open;
+          wrapper.style.removeProperty("height");
+          wrapper.style.removeProperty("overflow");
+          gsapWithCSS.set(answer, { clearProps: "opacity,transform,visibility" });
+          return;
+        }
         if (open) {
-          answer.hidden = false;
           const height2 = wrapper.getBoundingClientRect().height;
+          answer.hidden = false;
           wrapper.style.height = `${height2}px`;
-          if (reducedMotion) {
-            wrapper.style.height = "auto";
-            gsapWithCSS.set(answer, { clearProps: "opacity,transform" });
-          } else {
-            gsapWithCSS.to(wrapper, { height: "auto", duration: 0.45, ease: "power2.out" });
-            gsapWithCSS.fromTo(answer, { autoAlpha: 0, y: -5 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" });
-          }
+          wrapper.style.overflow = "hidden";
+          const expandedHeight = wrapper.scrollHeight;
+          gsapWithCSS.to(wrapper, {
+            height: expandedHeight,
+            duration: 0.45,
+            ease: "power2.out",
+            onComplete: () => {
+              if (item.getAttribute("aria-expanded") !== "true") return;
+              wrapper.style.removeProperty("height");
+              wrapper.style.removeProperty("overflow");
+            }
+          });
+          gsapWithCSS.fromTo(
+            answer,
+            { autoAlpha: 0, y: -5 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.3,
+              ease: "power2.out",
+              onComplete: () => {
+                if (item.getAttribute("aria-expanded") === "true") {
+                  gsapWithCSS.set(answer, { clearProps: "opacity,transform,visibility" });
+                }
+              }
+            }
+          );
           return;
         }
         const height = wrapper.getBoundingClientRect().height;
         wrapper.style.height = `${height}px`;
-        if (reducedMotion) {
-          answer.hidden = true;
-          wrapper.style.height = `${collapsedHeight}px`;
-          return;
-        }
+        answer.hidden = true;
+        wrapper.style.removeProperty("height");
+        const collapsedHeight = wrapper.getBoundingClientRect().height;
+        wrapper.style.height = `${height}px`;
+        wrapper.style.overflow = "hidden";
+        answer.hidden = false;
+        gsapWithCSS.to(answer, { autoAlpha: 0, y: -5, duration: 0.2, ease: "power2.in" });
         gsapWithCSS.to(wrapper, {
           height: collapsedHeight,
           duration: 0.35,
           ease: "power2.inOut",
           onComplete: () => {
+            if (item.getAttribute("aria-expanded") === "true") return;
             answer.hidden = true;
-            wrapper.style.height = `${collapsedHeight}px`;
+            wrapper.style.removeProperty("height");
+            wrapper.style.removeProperty("overflow");
+            gsapWithCSS.set(answer, { clearProps: "opacity,transform,visibility" });
           }
         });
       }
@@ -8248,7 +8293,6 @@
     if (!rows.length) return;
     const portrait = document.createElement("img");
     portrait.className = "lava-service-portrait";
-    portrait.src = "/assets/images/unsplash-kurdish-chef-portrait.jpg";
     portrait.alt = "";
     portrait.setAttribute("aria-hidden", "true");
     document.body.append(portrait);
@@ -8256,6 +8300,10 @@
     const moveY = gsapWithCSS.quickTo(portrait, "y", { duration: 0.24, ease: "power3.out" });
     rows.forEach((row) => {
       row.addEventListener("pointerenter", () => {
+        const source = row.dataset.teamPortrait;
+        if (source && portrait.getAttribute("src") !== source) {
+          portrait.src = source;
+        }
         gsapWithCSS.to(portrait, { autoAlpha: 1, scale: 1, duration: reducedMotion ? 0 : 0.25, ease: "power2.out" });
       });
       row.addEventListener("pointermove", (event) => {
@@ -8306,6 +8354,7 @@
     initScrollReveals();
     initMarquees();
     initShowcaseVideos();
+    initHeaderLocation();
     initMenu();
     initFaq();
     initServicePortrait();
