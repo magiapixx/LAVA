@@ -327,6 +327,38 @@ body.lava-menu-open {
   color: var(--token-61554433-7bdb-4b29-9de8-221add126b06, #fff);
 }
 
+#main [data-lava-name="Image 2"].lava-commitment-slideshow {
+  position: relative;
+  isolation: isolate;
+}
+
+.lava-why-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#main .lava-commitment-slide {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  corner-shape: inherit;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+#main .lava-commitment-slide.is-active {
+  opacity: 1;
+}
+
+#main .lava-commitment-slideshow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lava-j01zZ.lava-v-4583v4,
   .lava-j01zZ.lava-v-4583v4 .lava-1jzrly4 p,
@@ -335,7 +367,8 @@ body.lava-menu-open {
   .lava-0ewQt .lava-mq5whr,
   .lava-KLlI8.lava-v-1ozfny5 .lava-b9vggr,
   .lava-KLlI8.lava-v-1ozfny5 .lava-jrt42f,
-  .lava-2hs7u.lava-v-wh6drm {
+  .lava-2hs7u.lava-v-wh6drm,
+  .lava-commitment-slide {
     transition-duration: 0s;
   }
 }

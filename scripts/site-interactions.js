@@ -463,6 +463,126 @@ function initFramerHoverVariants() {
   });
 }
 
+function initCommitmentSlideshow() {
+  const firstImage = document.querySelector(
+    '#main [data-lava-name="Image"] img[alt="Yakitori cook behind the restaurant counter"]'
+  );
+  const frame = firstImage?.closest('[data-lava-name="Image 2"]');
+  if (!firstImage || !frame) return;
+
+  const slides = [
+    { image: firstImage, alt: firstImage.alt },
+    {
+      src: "/assets/images/unsplash-charcoal-grill-tongs.webp",
+      alt: "Grilling over glowing charcoal"
+    },
+    {
+      src: "/assets/images/unsplash-korean-bbq-visible-charcoal.webp",
+      alt: "Meat grilling over charcoal at a Korean barbecue"
+    }
+  ];
+
+  frame.classList.add("lava-commitment-slideshow");
+  frame.setAttribute("role", "group");
+  frame.setAttribute("aria-roledescription", "carousel");
+  frame.setAttribute("aria-label", "Charcoal cooking slideshow");
+  frame.tabIndex = 0;
+
+  slides.forEach((slide, index) => {
+    const image = slide.image || document.createElement("img");
+    if (!slide.image) {
+      image.src = slide.src;
+      image.alt = slide.alt;
+      image.decoding = "async";
+      frame.append(image);
+    }
+    image.classList.add("lava-commitment-slide");
+    image.setAttribute("aria-hidden", index === 0 ? "false" : "true");
+    if (index === 0) image.classList.add("is-active");
+    slide.image = image;
+  });
+
+  let activeIndex = 0;
+  let interacting = false;
+  let timer;
+  let inView = false;
+
+  function showSlide(index) {
+    activeIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      const active = slideIndex === activeIndex;
+      slide.image.classList.toggle("is-active", active);
+      slide.image.setAttribute("aria-hidden", String(!active));
+    });
+  }
+
+  function syncTimer() {
+    window.clearInterval(timer);
+    timer = undefined;
+    if (interacting || !inView || document.hidden || reducedMotion) return;
+    timer = window.setInterval(() => showSlide(activeIndex + 1), 1500);
+  }
+
+  function setInteracting(value) {
+    interacting = value;
+    syncTimer();
+  }
+
+  frame.addEventListener("pointerenter", () => setInteracting(true));
+  frame.addEventListener("pointerleave", () => setInteracting(false));
+  frame.addEventListener("focusin", () => setInteracting(true));
+  frame.addEventListener("focusout", () => setInteracting(false));
+
+  document.addEventListener("visibilitychange", syncTimer);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncTimer();
+    });
+    observer.observe(frame);
+  } else {
+    inView = true;
+    syncTimer();
+  }
+}
+
+function initWhyChooseIcons() {
+  const icons = {
+    ConsistentQuality: `
+      <svg class="lava-why-icon" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M27 5.5 43 12v11.2c0 11.6-6.3 19.3-16 25.3-9.7-6-16-13.7-16-25.3V12l16-6.5Z"/>
+        <path d="m19.5 26.5 5.1 5.1 10.4-11"/>
+      </svg>`,
+    DependableHeat: `
+      <svg class="lava-why-icon" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M29.5 7.5c2.4 6.7-3.1 9.2-1.6 14.2 1.1 3.8 5.5 3.9 6.5-.3 5.3 5.1 7.7 10.1 5.3 15.1-2.2 4.7-6.8 7.5-12.5 7.5-7.9 0-13.9-5.3-13.9-13.1 0-4.9 2.7-9.1 8.5-13.9-.5 4.7 1.2 6.8 3.5 6.8 4.1 0 5.7-6.1 4.2-16.3Z"/>
+        <path d="M26.5 29c3.4 4.2 4.8 6.2 4.8 9.1a5 5 0 0 1-10 0c0-2.8 1.9-5.7 5.2-9.1Z"/>
+      </svg>`,
+    ContinuousImprovement: `
+      <svg class="lava-why-icon" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M10 42h34M13.5 37v-9h8v9M24 37V19h8v18M34.5 37V11h8v26"/>
+        <path d="m14 19 9-7 8 4 9-8M35.5 8h4.8v4.8"/>
+      </svg>`,
+    ProductRange: `
+      <svg class="lava-why-icon" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="m11 17 10-5 10 5v12l-10 5-10-5V17ZM23 24l10-5 10 5v12l-10 5-10-5"/>
+        <path d="m11 17 10 5 10-5M21 22v12m2-10 10 5 10-5m-10 5v12"/>
+      </svg>`
+  };
+
+  document.querySelectorAll(
+    '#main section[data-lava-name="Why Choose"] [data-lava-name="ICON"]'
+  ).forEach((container) => {
+    if (container.querySelector("svg")) return;
+    const card = container.closest('[data-lava-name="Why Choose"]');
+    const title = card
+      ?.querySelector('[data-lava-name="Title"] p')
+      ?.textContent.replace(/\s+/g, "");
+    const icon = icons[title];
+    if (icon) container.innerHTML = icon;
+  });
+}
+
 function initNotFoundAnimations() {
   const gallery = document.querySelector("#lava-404-gallery-track");
   if (gallery && !reducedMotion) {
@@ -938,6 +1058,20 @@ function initServicePortrait() {
 
   const moveX = gsap.quickTo(portrait, "x", { duration: 0.24, ease: "power3.out" });
   const moveY = gsap.quickTo(portrait, "y", { duration: 0.24, ease: "power3.out" });
+  let portraitVisible = false;
+
+  function showPortrait() {
+    portraitVisible = true;
+    gsap.killTweensOf(portrait, "autoAlpha,scale");
+    gsap.to(portrait, { autoAlpha: 1, scale: 1, duration: reducedMotion ? 0 : 0.25, ease: "power2.out" });
+  }
+
+  function hidePortrait() {
+    if (!portraitVisible) return;
+    portraitVisible = false;
+    gsap.killTweensOf(portrait, "autoAlpha,scale");
+    gsap.to(portrait, { autoAlpha: 0, scale: 0.96, duration: reducedMotion ? 0 : 0.2, ease: "power2.in" });
+  }
 
   rows.forEach((row) => {
     row.addEventListener("pointerenter", () => {
@@ -945,7 +1079,7 @@ function initServicePortrait() {
       if (source && portrait.getAttribute("src") !== source) {
         portrait.src = source;
       }
-      gsap.to(portrait, { autoAlpha: 1, scale: 1, duration: reducedMotion ? 0 : 0.25, ease: "power2.out" });
+      showPortrait();
     });
     row.addEventListener("pointermove", (event) => {
       const width = portrait.offsetWidth;
@@ -953,10 +1087,10 @@ function initServicePortrait() {
       moveX(Math.max(12, Math.min(event.clientX + 24, window.innerWidth - width - 12)));
       moveY(Math.max(12, Math.min(event.clientY + 24, window.innerHeight - height - 12)));
     });
-    row.addEventListener("pointerleave", () => {
-      gsap.to(portrait, { autoAlpha: 0, scale: 0.96, duration: reducedMotion ? 0 : 0.2, ease: "power2.in" });
-    });
+    row.addEventListener("pointerleave", hidePortrait);
   });
+
+  section.addEventListener("pointerleave", hidePortrait);
 }
 
 function initForms() {
@@ -1009,6 +1143,8 @@ function init() {
   initNavigationContactEntrance();
   initFramerButtonEffects();
   initFramerHoverVariants();
+  initCommitmentSlideshow();
+  initWhyChooseIcons();
   initNotFoundAnimations();
   initMarquees();
   initShowcaseVideos();
