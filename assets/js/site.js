@@ -7967,6 +7967,40 @@
       window.addEventListener("resize", animate, { passive: true });
     });
   }
+  function initShowcaseVideos() {
+    const videos = [...document.querySelectorAll("#why-choose video[muted][loop][playsinline]")];
+    if (!videos.length) return;
+    if (reducedMotion) {
+      videos.forEach((video) => {
+        video.controls = true;
+      });
+      return;
+    }
+    const setPlayback = (video, shouldPlay) => {
+      if (!shouldPlay) {
+        video.pause();
+        return;
+      }
+      video.play()?.catch((error) => {
+        if (error.name === "NotAllowedError") {
+          video.controls = true;
+        } else if (error.name !== "AbortError") {
+          console.error("Unable to play the LAVA showcase video.", error);
+        }
+      });
+    };
+    if (!("IntersectionObserver" in window)) {
+      videos.forEach((video) => setPlayback(video, true));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => setPlayback(entry.target, entry.isIntersecting));
+      },
+      { rootMargin: "160px" }
+    );
+    videos.forEach((video) => observer.observe(video));
+  }
   function initMenu() {
     const triggers = [...document.querySelectorAll('[data-lava-name="Menu"][tabindex="0"]')];
     if (!triggers.length) return;
@@ -8004,7 +8038,7 @@
       </div>
       <nav class="lava-menu-links" aria-label="Main navigation">
         <a href="/">Home <span aria-hidden="true">\u2197</span></a>
-        <a href="/projects">Products <span aria-hidden="true">\u2197</span></a>
+        <a href="/products">Products <span aria-hidden="true">\u2197</span></a>
         <a href="/#service">Services <span aria-hidden="true">\u2197</span></a>
         <a href="/contact">Contact <span aria-hidden="true">\u2197</span></a>
         <a href="/#faq">FAQ <span aria-hidden="true">\u2197</span></a>
@@ -8271,6 +8305,7 @@
     initHeroAnimation();
     initScrollReveals();
     initMarquees();
+    initShowcaseVideos();
     initMenu();
     initFaq();
     initServicePortrait();

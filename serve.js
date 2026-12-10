@@ -61,7 +61,8 @@ const server = http.createServer((req, res) => {
   };
 
   if (url !== '/index.html' && !path.extname(url)) {
-    const slug = url.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_');
+    const routeUrl = url.replace(/^\/products(?=\/|$)/, '/projects');
+    const slug = routeUrl.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_');
     const notFoundPath = path.join(ROOT, 'subpages', '404.html');
     const serveNotFound = () => serveFile(notFoundPath, null, 404);
     if (slug) {
