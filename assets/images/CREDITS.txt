@@ -17,6 +17,10 @@ Firewood and coals:
 “Burning firewood in fire pit” by Ben McLeod:
 https://unsplash.com/photos/burning-firewood-in-fire-pit-y1IW39AuIbc
 
+Profile portrait:
+“A man with a headband on smiling at the camera” by Levi Meir Clancy:
+https://unsplash.com/photos/a-man-with-a-headband-on-smiling-at-the-camera-4X-zGgWgiy0
+
 The Binchotan charcoal log image was supplied by the user as a Gemini-generated image and cropped to 896x896 for the product card and detail page. Other images are cropped and resized to 896x896 for the product cards.
 The Ogatan charcoal briquette image was supplied by the user as Gemini_Generated_Image_o7ujueo7ujueo7uj.jpeg and center-cropped from 1024x768 to 896x896 for the product card and detail page.
 The Shisha Charcoal Briquette image was supplied by the user as Gemini_Generated_Image_rtmtjirtmtjirtmt.jpeg and center-cropped from 1024x768 to 896x896 for the product card and detail page. The cube artwork is displayed at 70% scale on a white 896x896 canvas.

@@ -1,16 +1,55 @@
 (function () {
+  const serviceProfiles = [
+    {
+      heading: "Akira Mori as a Brand Strategist",
+      description: "Shapes a distinct voice and direction that connects our charcoal heritage with the people who use it.",
+      skills: ["Brand Strategy", "Positioning", "Storytelling", "Market Research", "Art Direction", "Naming"]
+    },
+    {
+      heading: "Naomi Kato as a Packaging Designer",
+      description: "Builds clear, tactile product identities across packaging, typography, and materials.",
+      skills: ["Packaging", "Typography", "Material Research", "Layout", "Print Production", "Sustainability"]
+    },
+    {
+      heading: "Ren Sato as a Visual Storyteller",
+      description: "Turns our craft, heat, and texture into visual stories that move across every channel.",
+      skills: ["Photography", "Motion", "Editing", "Lighting", "Art Direction", "Visual Narratives"]
+    },
+    {
+      heading: "Yuki Tanaka as a Digital Designer",
+      description: "Creates accessible digital experiences that make LAVA products and enquiries easy to explore.",
+      skills: ["Web Design", "Prototyping", "Accessibility", "Interaction", "Responsive Design", "Digital Design"]
+    }
+  ];
+
   function hideProductCardPopup() {
     if (document.getElementById("lava-product-card-popup-style")) return;
 
     const style = document.createElement("style");
     style.id = "lava-product-card-popup-style";
-    style.textContent = ".framer-EwcDY .framer-12i5nxz { display: none !important; }";
+    style.textContent = ".lava-EwcDY .lava-12i5nxz { display: none !important; }";
     document.head.appendChild(style);
   }
 
+  function updateHeroBrand() {
+    document.querySelectorAll("#main h1, #main h2").forEach((heading) => {
+      const letters = [...heading.querySelectorAll("span span")];
+      if (letters.length !== 3 || letters.map((letter) => letter.textContent).join("").toLowerCase() !== "ind") return;
+
+      letters[1].remove();
+      letters[2].textContent = "D";
+    });
+  }
+
   function updateFaqHeading() {
-    const faq = document.querySelector('#main section[data-framer-name="FAQ"]');
+    const faq = document.querySelector('#main section[data-lava-name="FAQ"]');
     if (!faq) return;
+
+    faq.querySelectorAll("p").forEach((item) => {
+      if (item.textContent.trim() === "Can LAVA IND ship Binchotan overseas?") {
+        item.textContent = "Can LAVA ID ship Binchotan overseas?";
+      }
+    });
 
     const label = [...faq.querySelectorAll("p")].find(
       (item) => item.textContent.trim() === "FAQ" || item.textContent.trim() === "BINCHOTAN EXPORT"
@@ -36,21 +75,22 @@
     document.querySelectorAll("footer").forEach((footer) => {
       footer.dataset.lavaBranding = "true";
 
+      footer.querySelector('[data-lava-name="Designer"]')?.remove();
+
       const replacements = new Map([
         ["Contact Us", "Export & product enquiries"],
         ["Have a project in mind?", "Need charcoal for your market?"],
         ["Send a Message", "Send an Enquiry"],
         ["Messaage", "Message"],
-        ["Lets Talk", "LAVA IND Enquiries"],
-        ["Navigation", "Explore LAVA IND"],
-        ["Projects", "Products"],
+        ["Lets Talk", "LAVA ID Enquiries"],
+        ["Navigation", "Explore LAVA ID"],
         ["Priority", "Policies"],
-        ["© 2025 LAVA® . All rights reserved.", "© 2025 LAVA IND. All rights reserved."]
+        ["© 2025 LAVA® . All rights reserved.", "© 2025 LAVA ID. All rights reserved."]
       ]);
 
       replaceParagraphText(footer, replacements);
       const headingReplacements = new Map([
-        ["LAVA® STUDIO", "LAVA IND"],
+        ["LAVA® STUDIO", "LAVA ID"],
         ["Design", "Binchotan"],
         ["Development", "Charcoal"]
       ]);
@@ -75,12 +115,12 @@
         }
       }
 
-      const productsUrl = new URL("/#works", window.location.href).href;
+      const productsUrl = "/#works";
       footer.querySelectorAll('a[href*="projects"]').forEach((link) => {
         link.setAttribute("href", productsUrl);
       });
 
-      const socialNav = footer.querySelector('nav[data-framer-name="Social"]');
+      const socialNav = footer.querySelector('nav[data-lava-name="Social"]');
       if (socialNav) {
         const socialGroup = socialNav.parentElement;
         if (socialGroup && socialGroup.children.length === 1) socialGroup.remove();
@@ -89,9 +129,40 @@
     });
   }
 
+  function updateServiceTeam() {
+    const section = document.querySelector('#main section[data-lava-name="Service"]');
+    if (!section) return;
+
+    section.querySelectorAll('[data-lava-name="Roll No"]').forEach((number) => {
+      const row = number.closest('[data-lava-name="Content"]');
+      const index = Number.parseInt(number.textContent.trim(), 10) - 1;
+      const profile = serviceProfiles[index];
+      if (!row || !profile) return;
+
+      const title = [...row.querySelectorAll('[data-lava-name="Left"] [data-lava-name="Text"] p')]
+        .find((paragraph) => paragraph.textContent.trim() !== number.textContent.trim());
+      const description = row.querySelector('[data-lava-name="Description"] p');
+      const skills = [...row.querySelectorAll('[data-lava-name="Body Text"] p')];
+      if (!title || !description || skills.length !== profile.skills.length) {
+        console.error("Unable to update service profile row " + (index + 1));
+        return;
+      }
+
+      if (title.textContent !== profile.heading) title.textContent = profile.heading;
+      if (description.textContent !== profile.description) description.textContent = profile.description;
+      skills.forEach((skill, skillIndex) => {
+        if (skill.textContent !== profile.skills[skillIndex]) {
+          skill.textContent = profile.skills[skillIndex];
+        }
+      });
+    });
+  }
+
   function updatePage() {
     hideProductCardPopup();
+    updateHeroBrand();
     updateFaqHeading();
+    updateServiceTeam();
     updateFooter();
   }
 

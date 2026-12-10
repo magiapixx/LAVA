@@ -28,7 +28,6 @@ const MIME = {
   '.mp4':       'video/mp4',
   '.webm':      'video/webm',
   '.ogg':       'video/ogg',
-  '.framercms': 'application/octet-stream',
 };
 
 const server = http.createServer((req, res) => {
@@ -55,7 +54,7 @@ const server = http.createServer((req, res) => {
       res.writeHead(statusCode, {
         'Content-Type': mime,
         'Access-Control-Allow-Origin': '*',
-        'Cache-Control': 'public, max-age=3600',
+        'Cache-Control': /\.(html|css|js|mjs)$/i.test(ext) ? 'no-cache' : 'public, max-age=3600',
       });
       res.end(data);
     });
@@ -128,12 +127,12 @@ function frameLine(label, value, colorName = 'text') {
 function drawServerUi() {
   console.log('');
   console.log('  ' + color('border', '╭─' + '─'.repeat(56) + '─╮'));
-  console.log('  ' + color('border', '│ ') + color('text', '  Framer Export preview server') + ' '.repeat(26) + color('border', ' │'));
+  console.log('  ' + color('border', '│ ') + color('text', '  LAVA ID local preview server') + ' '.repeat(27) + color('border', ' │'));
   console.log('  ' + color('border', '├─' + '─'.repeat(56) + '─┤'));
   frameLine('URL', 'http://localhost:' + PORT, 'primary');
   frameLine('Root', ROOT, 'soft');
   frameLine('Run', 'node serve.js', 'command');
-  frameLine('Mode', 'static mirror + SPA fallback', 'accent');
+  frameLine('Mode', 'static pages + route fallback', 'accent');
   console.log('  ' + color('border', '╰─' + '─'.repeat(56) + '─╯'));
   console.log('');
   console.log('  ' + color('success', 'ready') + color('muted', '  press Ctrl+C to stop') + '\n');

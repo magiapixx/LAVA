@@ -1,0 +1,295 @@
+html {
+  scroll-behavior: auto !important;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body.lava-menu-open {
+  overflow: hidden;
+}
+
+[data-lava-name="Menu"][tabindex="0"] {
+  cursor: pointer;
+}
+
+.lava-menu-overlay[hidden],
+#faq [data-lava-name="Answer"][hidden],
+[data-lava-name="FAQ"] [data-lava-name="Answer"][hidden],
+.lava-form-status[hidden] {
+  display: none !important;
+}
+
+.lava-menu-overlay {
+  position: fixed;
+  z-index: 99999;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  padding: clamp(20px, 2.8vw, 40px) clamp(22px, 3vw, 48px) 28px;
+  background: #050505;
+  color: #f7f7f7;
+  font-family: inherit;
+}
+
+.lava-menu-overlay a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lava-menu-top {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) auto 48px;
+  align-items: start;
+  gap: 30px;
+}
+
+.lava-menu-logo {
+  width: fit-content;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+}
+
+.lava-menu-logo sup,
+.lava-menu-wordmark sup {
+  font-size: 0.32em;
+  vertical-align: top;
+}
+
+.lava-menu-contact {
+  display: flex;
+  gap: clamp(22px, 4vw, 62px);
+  padding-right: 12px;
+  font-size: 12px;
+}
+
+.lava-menu-contact a {
+  display: grid;
+  gap: 4px;
+}
+
+.lava-menu-contact span {
+  opacity: 0.65;
+}
+
+.lava-menu-close {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 42px;
+  font-weight: 200;
+  line-height: 1;
+}
+
+.lava-menu-main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr);
+  align-items: end;
+  gap: 40px;
+  width: min(100%, 1360px);
+  margin: clamp(54px, 9vh, 110px) auto 0;
+}
+
+.lava-menu-identity {
+  display: flex;
+  min-height: 55vh;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.lava-menu-wordmark {
+  margin: 0;
+  font-size: clamp(76px, 8.5vw, 126px);
+  font-weight: 600;
+  letter-spacing: -0.075em;
+  line-height: 0.88;
+}
+
+.lava-menu-time {
+  display: grid;
+  gap: 5px;
+  margin-top: auto;
+  font-size: clamp(21px, 2.2vw, 32px);
+  letter-spacing: -0.04em;
+}
+
+.lava-menu-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 40px;
+  font-size: 12px;
+}
+
+.lava-menu-links {
+  display: grid;
+  gap: clamp(16px, 2.3vh, 30px);
+  padding-bottom: 48px;
+}
+
+.lava-menu-links a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  font-size: clamp(32px, 3.2vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+}
+
+.lava-menu-links a span {
+  font-size: 0.62em;
+  font-weight: 300;
+}
+
+.lava-menu-overlay a:focus-visible,
+.lava-menu-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+#faq [data-lava-name="Question"],
+[data-lava-name="FAQ"] [data-lava-name="Question"],
+[data-lava-name="FAQ"] [role="button"] {
+  cursor: pointer;
+}
+
+#faq [data-lava-name="Icon"] {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 21px;
+}
+
+#faq [data-lava-name="Icon"]::before,
+#faq [data-lava-name="Icon"]::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: translate(-50%, -50%);
+  transition: transform 180ms ease;
+}
+
+#faq [data-lava-name="Icon"]::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+#faq [role="button"][aria-expanded="true"] [data-lava-name="Icon"]::after {
+  transform: translate(-50%, -50%) rotate(90deg) scaleX(0);
+}
+
+.lava-service-portrait {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: clamp(150px, 18vw, 230px);
+  height: clamp(205px, 25vw, 300px);
+  object-fit: cover;
+  object-position: center 32%;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.lava-form-status {
+  margin-top: 12px;
+  color: inherit;
+  font-size: 0.9em;
+}
+
+.lava-form-status a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .lava-menu-top {
+    grid-template-columns: 1fr 44px;
+    gap: 16px;
+  }
+
+  .lava-menu-contact {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 10px;
+    padding-right: 0;
+    font-size: 10px;
+  }
+
+  .lava-menu-close {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .lava-menu-main {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 34px;
+    margin-top: 52px;
+  }
+
+  .lava-menu-identity {
+    min-height: 0;
+  }
+
+  .lava-menu-wordmark {
+    font-size: clamp(58px, 17vw, 92px);
+  }
+
+  .lava-menu-time {
+    display: none;
+  }
+
+  .lava-menu-socials {
+    margin-top: 20px;
+  }
+
+  .lava-menu-links {
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .lava-menu-links a {
+    justify-content: flex-start;
+    font-size: clamp(31px, 9vw, 44px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

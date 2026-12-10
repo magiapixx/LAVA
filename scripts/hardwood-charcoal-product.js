@@ -94,10 +94,10 @@
       ["Space of Work", "Best for", "Grilling & BBQ"],
       ["Timeline", "Format", "Lump charcoal"]
     ];
-    var detailSection = document.querySelector('#main section[data-framer-name="Detail Project"]');
+    var detailSection = document.querySelector('#main section[data-lava-name="Detail Project"]');
     if (!detailSection) return;
     metadata.forEach(function (row) {
-      detailSection.querySelectorAll('[data-framer-name="' + row[0] + '"]').forEach(function (container) {
+      detailSection.querySelectorAll('[data-lava-name="' + row[0] + '"]').forEach(function (container) {
         var paragraphs = container.querySelectorAll("p");
         if (paragraphs.length < 2) return;
         if (paragraphs[0].textContent.trim() !== row[1]) paragraphs[0].textContent = row[1];
@@ -106,7 +106,7 @@
     });
 
     document.querySelectorAll("#main img").forEach(function (image) {
-      if (image.closest('[data-framer-name="More Works"]')) return;
+      if (image.closest('[data-lava-name="More Works"]')) return;
       var details = imageDetails[image.getAttribute("alt")];
       if (!details) return;
       if (image.getAttribute("src") !== details[0]) image.setAttribute("src", details[0]);
