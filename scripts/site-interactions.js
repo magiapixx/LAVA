@@ -1229,6 +1229,221 @@ function initFaq() {
   });
 }
 
+function initContrastCursor() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  const cursor = document.createElement("div");
+  cursor.className = "lava-contrast-cursor";
+  cursor.setAttribute("aria-hidden", "true");
+  cursor.dataset.visible = "false";
+  document.body.append(cursor);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 1;
+  canvas.height = 1;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  let pointerX = 0;
+  let pointerY = 0;
+  let frame = 0;
+
+  function parseColor(value) {
+    const match = value.match(/^rgba?\((.+)\)$/i);
+    if (!match) return null;
+
+    const [channels, alphaChannel] = match[1].split("/");
+    const values = channels.trim().split(/[\s,]+/);
+    if (values.length < 3) return null;
+
+    const toByte = (channel) => {
+      const value = Number.parseFloat(channel);
+      return channel.endsWith("%") ? value * 2.55 : value;
+    };
+    const alphaValue = alphaChannel?.trim() ?? values[3] ?? "1";
+    const alpha = alphaValue.endsWith("%")
+      ? Number.parseFloat(alphaValue) / 100
+      : Number.parseFloat(alphaValue);
+    const [red, green, blue] = values.slice(0, 3).map(toByte);
+
+    if (![red, green, blue, alpha].every(Number.isFinite)) return null;
+    return { red, green, blue, alpha };
+  }
+
+  function luminance({ red, green, blue }) {
+    const linearize = (value) => {
+      const normalized = value / 255;
+      return normalized <= 0.04045
+        ? normalized / 12.92
+        : ((normalized + 0.055) / 1.055) ** 2.4;
+    };
+    return (
+      0.2126 * linearize(red) +
+      0.7152 * linearize(green) +
+      0.0722 * linearize(blue)
+    );
+  }
+
+  function contrastingColor(color) {
+    return luminance(color) > 0.179 ? "#000" : "#fff";
+  }
+
+  function positionFraction(value) {
+    if (value.endsWith("%")) return Number.parseFloat(value) / 100;
+    if (value === "left" || value === "top") return 0;
+    if (value === "right" || value === "bottom") return 1;
+    return 0.5;
+  }
+
+  function sampleImageColor(image) {
+    if (!context || !image.complete || !image.naturalWidth || !image.naturalHeight) {
+      return null;
+    }
+
+    const source = new URL(image.currentSrc || image.src, window.location.href);
+    if (source.origin !== window.location.origin) return null;
+
+    const bounds = image.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return null;
+
+    const style = window.getComputedStyle(image);
+    const fit = style.objectFit;
+    const position = style.objectPosition.trim().split(/\s+/);
+    const horizontalPosition = position[0] || "50%";
+    const verticalPosition = position[1] || "50%";
+    const horizontalFraction = positionFraction(horizontalPosition);
+    const verticalFraction = positionFraction(verticalPosition);
+    let scaleX;
+    let scaleY;
+    let renderedWidth;
+    let renderedHeight;
+
+    if (fit === "fill") {
+      scaleX = bounds.width / image.naturalWidth;
+      scaleY = bounds.height / image.naturalHeight;
+      renderedWidth = bounds.width;
+      renderedHeight = bounds.height;
+    } else {
+      const widthScale = bounds.width / image.naturalWidth;
+      const heightScale = bounds.height / image.naturalHeight;
+      const scale = fit === "cover"
+        ? Math.max(widthScale, heightScale)
+        : fit === "none"
+          ? 1
+          : fit === "scale-down"
+            ? Math.min(1, widthScale, heightScale)
+            : Math.min(widthScale, heightScale);
+      scaleX = scale;
+      scaleY = scale;
+      renderedWidth = image.naturalWidth * scale;
+      renderedHeight = image.naturalHeight * scale;
+    }
+
+    const imageLeft = (bounds.width - renderedWidth) * horizontalFraction;
+    const imageTop = (bounds.height - renderedHeight) * verticalFraction;
+    const sourceX = Math.floor((pointerX - bounds.left - imageLeft) / scaleX);
+    const sourceY = Math.floor((pointerY - bounds.top - imageTop) / scaleY);
+    if (
+      sourceX < 0 ||
+      sourceY < 0 ||
+      sourceX >= image.naturalWidth ||
+      sourceY >= image.naturalHeight
+    ) return null;
+
+    try {
+      context.drawImage(image, sourceX, sourceY, 1, 1, 0, 0, 1, 1);
+      const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+      return alpha > 245 ? { red, green, blue, alpha: alpha / 255 } : null;
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "SecurityError") return null;
+      throw error;
+    }
+  }
+
+  function isPointerOnText(textNode, offset) {
+    const textLength = textNode.textContent.length;
+    if (!textLength) return false;
+
+    const currentOffset = Math.min(Math.max(offset ?? 0, 0), textLength - 1);
+    for (const start of new Set([currentOffset, Math.max(currentOffset - 1, 0)])) {
+      const range = document.createRange();
+      range.setStart(textNode, start);
+      range.setEnd(textNode, start + 1);
+      for (const bounds of range.getClientRects()) {
+        if (
+          pointerX >= bounds.left - 1 &&
+          pointerX <= bounds.right + 1 &&
+          pointerY >= bounds.top - 1 &&
+          pointerY <= bounds.bottom + 1
+        ) return true;
+      }
+    }
+
+    return false;
+  }
+
+  function colorAtPointer() {
+    const target = document.elementFromPoint(pointerX, pointerY);
+    if (!target) return "#fff";
+
+    const textRange = document.caretRangeFromPoint?.(pointerX, pointerY);
+    const textPosition = document.caretPositionFromPoint?.(pointerX, pointerY);
+    const textNode = textRange?.startContainer ?? textPosition?.offsetNode;
+    if (
+      textNode?.nodeType === Node.TEXT_NODE &&
+      textNode.textContent.trim() &&
+      isPointerOnText(textNode, textRange?.startOffset ?? textPosition?.offset)
+    ) {
+      const textColor = parseColor(window.getComputedStyle(textNode.parentElement).color);
+      if (textColor?.alpha > 0.95) return contrastingColor(textColor);
+    }
+
+    if (target instanceof HTMLImageElement) {
+      const imageColor = sampleImageColor(target);
+      if (imageColor) return contrastingColor(imageColor);
+    }
+
+    if (target instanceof SVGElement) {
+      const svgStyle = window.getComputedStyle(target);
+      const shapeColor = parseColor(svgStyle.fill) ?? parseColor(svgStyle.stroke);
+      if (shapeColor?.alpha > 0.95) return contrastingColor(shapeColor);
+    }
+
+    for (let element = target; element; element = element.parentElement) {
+      const background = parseColor(window.getComputedStyle(element).backgroundColor);
+      if (background?.alpha > 0.95) return contrastingColor(background);
+    }
+
+    return "#fff";
+  }
+
+  function updateCursor() {
+    if (frame) return;
+    frame = window.requestAnimationFrame(() => {
+      frame = 0;
+      cursor.style.transform =
+        `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
+      cursor.style.backgroundColor = colorAtPointer();
+    });
+  }
+
+  function hideCursor() {
+    cursor.dataset.visible = "false";
+    document.body.classList.remove("lava-contrast-cursor-active");
+  }
+
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    cursor.dataset.visible = "true";
+    document.body.classList.add("lava-contrast-cursor-active");
+    updateCursor();
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", hideCursor);
+  window.addEventListener("blur", hideCursor);
+  window.addEventListener("scroll", updateCursor, { passive: true });
+  window.addEventListener("resize", updateCursor, { passive: true });
+}
+
 function initServicePortrait() {
   if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
   const section = document.querySelector('#main section[data-lava-name="Service"]');
@@ -1345,6 +1560,7 @@ function init() {
   initMenu();
   initFaq();
   initFaqReveal();
+  initContrastCursor();
   initServicePortrait();
   initForms();
 
