@@ -8673,7 +8673,7 @@
         <a href="/products">Products <span aria-hidden="true">\u2197</span></a>
         <a href="/#service">Services <span aria-hidden="true">\u2197</span></a>
         <a href="/contact">Contact <span aria-hidden="true">\u2197</span></a>
-        <a href="/#faq">FAQ <span aria-hidden="true">\u2197</span></a>
+        <a href="/contact#faq">FAQ <span aria-hidden="true">\u2197</span></a>
       </nav>
     </div>
   `;
