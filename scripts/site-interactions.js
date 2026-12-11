@@ -5,6 +5,7 @@ import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger);
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const appearDuration = 1.2;
 const lenis = reducedMotion
   ? null
   : new Lenis({
@@ -24,7 +25,7 @@ function initScrollReveals() {
     from: { y, opacity: fromOpacity },
     to: { y: 0, opacity: toOpacity },
     delay,
-    duration: 0.8,
+    duration: appearDuration,
     ease: "power3.out"
   });
   const appearAnimations = {
@@ -41,7 +42,7 @@ function initScrollReveals() {
     "1shtx21": springReveal(160, 0.4, 0.001),
     "1ggshxd": {
       ...springReveal(18, 0, 0.001),
-      duration: 0.6
+      duration: appearDuration
     },
     "xuf8wz": springReveal(160, 0.4, 0.001),
     "1vkm8vg": springReveal(160, 0.4, 0.001),
@@ -84,7 +85,7 @@ function initScrollReveals() {
 function animateOnScroll(elements, trigger, {
   start = "top 78%",
   y = 30,
-  duration = 0.8,
+  duration = appearDuration,
   delay = 0,
   stagger = 0
 } = {}) {
@@ -225,7 +226,7 @@ function initFaqReveal() {
       start: "top 88%",
       y: 24,
       delay: (index % 2) * 0.08,
-      duration: 0.6
+      duration: appearDuration
     });
   });
 }
@@ -505,7 +506,7 @@ function initProjectDetailAnimations() {
       { y: 50 },
       {
         y: 0,
-        duration: 0.3,
+        duration: appearDuration,
         ease: "power2.out",
         scrollTrigger: {
           trigger: detail,
@@ -522,7 +523,7 @@ function initProjectDetailAnimations() {
       { scale: 1.25 },
       {
         scale: 1,
-        duration: 0.3,
+        duration: appearDuration,
         ease: "power2.out",
         scrollTrigger: {
           trigger: image,
@@ -786,7 +787,14 @@ function initNotFoundAnimations() {
   gsap.fromTo(
     content,
     { autoAlpha: 0, y: 48 },
-    { autoAlpha: 1, y: 0, duration: 0.8, delay: 0.1, stagger: 0.08, ease: "power3.out" }
+    {
+      autoAlpha: 1,
+      y: 0,
+      duration: appearDuration,
+      delay: 0.1,
+      stagger: 0.08,
+      ease: "power3.out"
+    }
   );
 }
 

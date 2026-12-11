@@ -249,6 +249,10 @@ body.lava-menu-open {
   will-change: transform, opacity;
 }
 
+#service [data-lava-name="Description"] {
+  transform: none !important;
+}
+
 .lava-form-status {
   margin-top: 12px;
   color: inherit;
@@ -349,6 +353,19 @@ body.lava-menu-open {
   height: 100%;
 }
 
+#works .lava-EwcDY .lava-j0u65i,
+#works .lava-EwcDY .lava-1kgkyo9 {
+  visibility: hidden;
+}
+
+#works .lava-EwcDY.lava-v-1r83oas.hover .lava-1g5qmbg,
+#works .lava-EwcDY.lava-v-1r83oas.hover .lava-hm4g81,
+#works .lava-EwcDY.lava-v-19kvlnb.pressed .lava-1g5qmbg,
+#works .lava-EwcDY.lava-v-19kvlnb.pressed .lava-hm4g81 {
+  top: 0;
+  bottom: auto;
+}
+
 #main .lava-commitment-slide {
   position: absolute !important;
   inset: 0;
@@ -358,7 +375,7 @@ body.lava-menu-open {
   border-radius: inherit;
   corner-shape: inherit;
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity 2s ease;
 }
 
 #main .lava-commitment-slide.is-active {

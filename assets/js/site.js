@@ -1,3 +1,4 @@
+"use strict";
 (() => {
   var __defProp = Object.defineProperty;
   var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
@@ -7867,6 +7868,7 @@
   // scripts/site-interactions.js
   gsapWithCSS.registerPlugin(ScrollTrigger2);
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var appearDuration = 1.2;
   var lenis = reducedMotion ? null : new Lenis({
     anchors: true,
     duration: 1.1,
@@ -7882,7 +7884,7 @@
       from: { y, opacity: fromOpacity },
       to: { y: 0, opacity: toOpacity },
       delay,
-      duration: 0.8,
+      duration: appearDuration,
       ease: "power3.out"
     });
     const appearAnimations = {
@@ -7899,7 +7901,7 @@
       "1shtx21": springReveal(160, 0.4, 1e-3),
       "1ggshxd": {
         ...springReveal(18, 0, 1e-3),
-        duration: 0.6
+        duration: appearDuration
       },
       "xuf8wz": springReveal(160, 0.4, 1e-3),
       "1vkm8vg": springReveal(160, 0.4, 1e-3),
@@ -7933,7 +7935,7 @@
   function animateOnScroll(elements, trigger, {
     start = "top 78%",
     y = 30,
-    duration = 0.8,
+    duration = appearDuration,
     delay = 0,
     stagger = 0
   } = {}) {
@@ -8051,7 +8053,7 @@
         start: "top 88%",
         y: 24,
         delay: index % 2 * 0.08,
-        duration: 0.6
+        duration: appearDuration
       });
     });
   }
@@ -8295,7 +8297,7 @@
         { y: 50 },
         {
           y: 0,
-          duration: 0.3,
+          duration: appearDuration,
           ease: "power2.out",
           scrollTrigger: {
             trigger: detail,
@@ -8311,7 +8313,7 @@
         { scale: 1.25 },
         {
           scale: 1,
-          duration: 0.3,
+          duration: appearDuration,
           ease: "power2.out",
           scrollTrigger: {
             trigger: image,
@@ -8545,7 +8547,14 @@
     gsapWithCSS.fromTo(
       content,
       { autoAlpha: 0, y: 48 },
-      { autoAlpha: 1, y: 0, duration: 0.8, delay: 0.1, stagger: 0.08, ease: "power3.out" }
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: appearDuration,
+        delay: 0.1,
+        stagger: 0.08,
+        ease: "power3.out"
+      }
     );
   }
   function initMarquees() {
